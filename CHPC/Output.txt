@@ -1,0 +1,257 @@
+pride@DESKTOP-211UNDE:~/collab-agent-scc26/infrastructure/ansible$ sed -i 's|https://packages.wazuh.com/{{ wazuh_version }}.x/yum/|https://packages.wazuh.com/4.x/yum/|g' playbooks/edge.yml playbooks/wazuh-agents.yml
+pride@DESKTOP-211UNDE:~/collab-agent-scc26/infrastructure/ansible$ ansible-playbook -i inventories/private/hosts.yml playbooks/edge.yml --tags wazuh,suricata
+
+PLAY [Configure edge WireGuard gateway] *********************************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************************
+ok: [edge-01]
+
+PLAY [Configure Wazuh Manager and Suricata IDS on edge] *****************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************************
+ok: [edge-01]
+
+TASK [Import Wazuh GPG key] *********************************************************************************************************
+ok: [edge-01]
+
+TASK [Configure Wazuh YUM repository] ***********************************************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: 'protect' parameter is deprecated as it has no effect with dnf as an underlying package manager. This feature will be removed from module 'yum_repository' in ansible-core version 2.22.
+changed: [edge-01]
+
+TASK [Install Wazuh Manager] ********************************************************************************************************
+changed: [edge-01]
+
+TASK [Enable and start Wazuh Manager] ***********************************************************************************************
+changed: [edge-01]
+
+TASK [Install EPEL and Suricata IDS] ************************************************************************************************
+changed: [edge-01]
+
+TASK [Ensure local Suricata rules directory exists] *********************************************************************************
+changed: [edge-01]
+
+TASK [Install benign local IDS test rule] *******************************************************************************************
+changed: [edge-01]
+
+TASK [Configure Suricata sysconfig interface] ***************************************************************************************
+changed: [edge-01]
+
+TASK [Configure Suricata HOME_NET and local.rules] **********************************************************************************
+changed: [edge-01]
+
+TASK [Validate Suricata configuration] **********************************************************************************************
+ok: [edge-01]
+
+TASK [Enable and start Suricata IDS] ************************************************************************************************
+changed: [edge-01]
+
+RUNNING HANDLER [Restart suricata] **************************************************************************************************
+changed: [edge-01]
+
+PLAY RECAP **************************************************************************************************************************
+edge-01                    : ok=14   changed=10   unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+pride@DESKTOP-211UNDE:~/collab-agent-scc26/infrastructure/ansible$ ansible-playbook -i inventories/private/hosts.yml playbooks/wazuh-agents.yml --limit edge-01,k8s-cp-01
+
+PLAY [Install and enroll Wazuh agents across team VMs] ******************************************************************************
+
+TASK [Gathering Facts] **************************************************************************************************************
+ok: [k8s-cp-01]
+ok: [edge-01]
+
+TASK [Import Wazuh GPG key] *********************************************************************************************************
+ok: [k8s-cp-01]
+ok: [edge-01]
+
+TASK [Configure Wazuh YUM repository] ***********************************************************************************************
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: 'protect' parameter is deprecated as it has no effect with dnf as an underlying package manager. This feature will be removed from module 'yum_repository' in ansible-core version 2.22.
+ok: [edge-01]
+changed: [k8s-cp-01]
+
+TASK [Install Wazuh Agent] **********************************************************************************************************
+[ERROR]: Task failed: Module failed: Depsolve Error occurred:
+ Problem: problem with installed package wazuh-manager-4.14.10-1.x86_64
+  - package wazuh-manager-4.14.10-1.x86_64 from @System conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.10-1.x86_64 from @System
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.0.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.0.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.0.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.0.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.0.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.1.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.10.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.11.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.11.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.11.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.12.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.12.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.13.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.13.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.13.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.13.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.10-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.10-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.6-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.7-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.8-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.8-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.9-1.x86_64 from wazuh
+  - package wazuh-manager-4.14.9-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.6-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.7-1.x86_64 from wazuh
+  - package wazuh-manager-4.2.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.10-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.10-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.11-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.11-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.6-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.7-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.7-2.x86_64 from wazuh
+  - package wazuh-manager-4.3.7-2.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.8-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.8-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.9-1.x86_64 from wazuh
+  - package wazuh-manager-4.3.9-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.4.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.5.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.5.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.5.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.5.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.5.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.6.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.6.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.3-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.4-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.5-1.x86_64 from wazuh
+  - package wazuh-manager-4.7.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.8.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.8.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.8.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.0-1.x86_64 from wazuh
+  - package wazuh-manager-4.9.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.1-1.x86_64 from wazuh
+  - package wazuh-manager-4.9.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.2-1.x86_64 from wazuh
+  - package wazuh-manager-4.9.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh
+  - cannot install the best candidate for the job
+Origin: /home/pride/collab-agent-scc26/infrastructure/ansible/playbooks/wazuh-agents.yml:26:7
+
+24         protect: true
+25
+26     - name: Install Wazuh Agent
+         ^ column 7
+
+fatal: [edge-01]: FAILED! => {"changed": false, "failures": [], "msg": "Depsolve Error occurred: \n Problem: problem with installed package wazuh-manager-4.14.10-1.x86_64\n  - package wazuh-manager-4.14.10-1.x86_64 from @System conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.10-1.x86_64 from @System\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.0.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.0.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.0.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.0.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.0.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.0.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.1.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.1.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.10.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.10.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.11.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.11.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.11.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.11.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.12.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.12.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.13.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.13.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.13.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.13.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.10-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.10-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.6-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.7-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.8-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.8-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.14.9-1.x86_64 from wazuh\n  - package wazuh-manager-4.14.9-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.6-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.2.7-1.x86_64 from wazuh\n  - package wazuh-manager-4.2.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.10-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.10-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.11-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.11-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.6-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.6-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.7-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.7-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.7-2.x86_64 from wazuh\n  - package wazuh-manager-4.3.7-2.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.8-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.8-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.3.9-1.x86_64 from wazuh\n  - package wazuh-manager-4.3.9-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.4.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.4.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.5.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.5.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.5.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.5.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.5.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.5.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.6.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.6.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.3-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.3-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.4-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.4-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.7.5-1.x86_64 from wazuh\n  - package wazuh-manager-4.7.5-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.8.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.8.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.8.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.8.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.0-1.x86_64 from wazuh\n  - package wazuh-manager-4.9.0-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.1-1.x86_64 from wazuh\n  - package wazuh-manager-4.9.1-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - package wazuh-agent-4.14.10-1.x86_64 from wazuh conflicts with wazuh-manager provided by wazuh-manager-4.9.2-1.x86_64 from wazuh\n  - package wazuh-manager-4.9.2-1.x86_64 from wazuh conflicts with wazuh-agent provided by wazuh-agent-4.14.10-1.x86_64 from wazuh\n  - cannot install the best candidate for the job", "rc": 1, "results": []}
+changed: [k8s-cp-01]
+
+TASK [Ensure Wazuh Manager address is configured in ossec.conf] *********************************************************************
+ok: [k8s-cp-01]
+
+TASK [Enable and start Wazuh Agent] *************************************************************************************************
+changed: [k8s-cp-01]
+
+PLAY RECAP **************************************************************************************************************************
+edge-01                    : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0
+k8s-cp-01                  : ok=6    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+pride@DESKTOP-211UNDE:~/collab-agent-scc26/infrastructure/ansible$
