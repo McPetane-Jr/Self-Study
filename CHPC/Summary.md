@@ -1,6 +1,7 @@
 Week 3 Contribution Summary: Pride (CI/CD, Telemetry and Security)
 Written from the session logs, limited to what was actually done. Part A and the CI work are fully done and verified. Part B is done and verified. Part C is only partly done.
 At a glance
+
 Area
 What was delivered
 How it reached dev
