@@ -1,0 +1,2773 @@
+
+[scc@head:~/uwc-nix-work]$ sed -n '/IO500 — RESULTS/,$p' /tmp/scc26_submission_audit.txt
+IO500 — RESULTS
+===========================================================================
+
+===========================================================================
+IO500 — SUBMISSION
+===========================================================================
+
+===========================================================================
+ECsim — RESULTS
+===========================================================================
+
+FILE: results/ecsim/slurm-115.out (15338 bytes)
+  L3: {"case": "two_stream", "ranks": 1, "layout": [1, 1, 1], "runtime_s": 820.2291540320002, "exit": 0, "completed": true, "outputs": ["data/ConservedQuantities.txt", "data/SimulationData.txt", "data/data-Fields_000000.h5", "data/data-Fields_000006.h5", "
+
+FILE: results/ecsim/slurm-120.out (15345 bytes)
+  L3: {"case": "two_stream", "ranks": 4, "layout": [4, 1, 1], "runtime_s": 2883.8081279000035, "exit": 0, "completed": true, "outputs": ["data/ConservedQuantities.txt", "data/SimulationData.txt", "data/data-Fields_000000.h5", "data/data-Fields_000006.h5",
+
+FILE: results/ecsim/slurm-121.out (2105 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 1, "layout": [1, 1, 1], "runtime_s": 7913.033889591003, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "Dou
+
+FILE: results/ecsim/slurm-122.out (2138 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 8, "layout": [8, 1, 1], "runtime_s": 1377.8659969450018, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "Do
+
+FILE: results/ecsim/slurm-123.out (2144 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 8, "layout": [4, 2, 1], "runtime_s": 1301.7073082200004, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "Do
+
+FILE: results/ecsim/slurm-124.out (2141 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 32, "layout": [8, 4, 1], "runtime_s": 290.4132969150014, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "Do
+
+FILE: results/ecsim/slurm-315.out (2150 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 32, "layout": [16, 2, 1], "runtime_s": 404.7917229930172, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "D
+
+FILE: results/ecsim/slurm-316.out (2147 bytes)
+  L3: {"case": "DoubleGEM", "ranks": 32, "layout": [4, 8, 1], "runtime_s": 428.5939556090161, "exit": 0, "completed": true, "outputs": ["DoubleGEM/ConservedQuantities.txt", "DoubleGEM/DoubleGEM-Fields_000000.h5", "DoubleGEM/DoubleGEM-Fields_000020.h5", "Do
+
+FILE: results/ecsim/cfi-1r-1n-20261208-070257/run.log (52896 bytes)
+  L31: Time step                = 0.028
+
+FILE: results/ecsim/cfi-1r-1n-20261208-070257/data/SimulationData.txt (1401 bytes)
+  L17: Time step                = 0.028
+
+FILE: results/ecsim/cfi-32r-graniterapids-gjt8ae/run.log (104793 bytes)
+  L30: Time step                = 0.028
+
+FILE: results/ecsim/cfi-32r-graniterapids-gjt8ae/data/SimulationData.txt (1385 bytes)
+  L17: Time step                = 0.028
+
+FILE: results/ecsim/doublegem-8r-4x2x1-20261208-020050/result.json (2590 bytes)
+  L10: "runtime_s": 1301.7073082200004
+  L12: "valid": "no",
+
+FILE: results/ecsim/doublegem-8r-4x2x1-20261208-020050/row.json (2092 bytes)
+  L9: "runtime_s": 1301.7073082200004,
+
+FILE: results/ecsim/doublegem-8r-4x2x1-20261208-020050/run.log (173457 bytes)
+  L36: Time step                = 0.1
+
+FILE: results/ecsim/doublegem-8r-4x2x1-20261208-020050/DoubleGEM/SimulationData.txt (1136 bytes)
+  L15: Time step                = 0.1
+
+FILE: results/ecsim/doublegem-32r-4x8x1-20261209-163335/result.json (2591 bytes)
+  L10: "runtime_s": 428.5939556090161
+  L12: "valid": "no",
+
+FILE: results/ecsim/doublegem-32r-4x8x1-20261209-163335/row.json (2092 bytes)
+  L9: "runtime_s": 428.5939556090161,
+
+FILE: results/ecsim/doublegem-32r-4x8x1-20261209-163335/run.log (175436 bytes)
+  L60: Time step                = 0.1
+
+FILE: results/ecsim/doublegem-32r-4x8x1-20261209-163335/DoubleGEM/SimulationData.txt (1134 bytes)
+  L15: Time step                = 0.1
+
+FILE: results/ecsim/two-stream-4r-1n-01/run.log (224743 bytes)
+  L29: Time step                = 0.1
+
+FILE: results/ecsim/two-stream-4r-1n-01/data/SimulationData.txt (1238 bytes)
+  L16: Time step                = 0.1
+
+[scc@head:~/uwc-nix-work]$ cat results/ecsim/doublegem-32r-16x2x1-20261209-162633/result.json
+cat results/ecsim/doublegem-32r-16x2x1-20261209-162633/row.json
+{
+  "bench": "ecsim-x",
+  "case": "DoubleGEM",
+  "toolchain": "gnu",
+  "run_id": "doublegem-32r-16x2x1-20261209-162633",
+  "host": "compute1",
+  "time": "2026-12-09T16:33:19+0200",
+  "metrics": {
+    "ranks": 32.0,
+    "runtime_s": 404.7917229930172
+  },
+  "valid": "no",
+  "note": "wall clock around launch; physics reference not checked",
+  "packages": [
+    "/nix/store/xm68i6v9dl96vf3mpsmxdck099g853jz-ecsim-x-unstable-2026-12-03"
+  ],
+  "files": [
+    "0001-vdf-only-required-for-mix.patch",
+    "0002-petsc-read-only-input-vector.patch",
+    "DoubleGEM.inp",
+    "DoubleGEM/ConservedQuantities.txt",
+    "DoubleGEM/DoubleGEM-Fields_000000.h5",
+    "DoubleGEM/DoubleGEM-Fields_000020.h5",
+    "DoubleGEM/DoubleGEM-Fields_000040.h5",
+    "DoubleGEM/DoubleGEM-Fields_000060.h5",
+    "DoubleGEM/DoubleGEM-Fields_000080.h5",
+    "DoubleGEM/DoubleGEM-Fields_000100.h5",
+    "DoubleGEM/DoubleGEM-Fields_000120.h5",
+    "DoubleGEM/DoubleGEM-Fields_000140.h5",
+    "DoubleGEM/DoubleGEM-Fields_000160.h5",
+    "DoubleGEM/DoubleGEM-Fields_000180.h5",
+    "DoubleGEM/DoubleGEM-Fields_000200.h5",
+    "DoubleGEM/DoubleGEM-Partcl_000000.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000000.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000020.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000040.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000060.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000080.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000100.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000120.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000140.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000160.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000180.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000200.h5",
+    "DoubleGEM/SimulationData.txt",
+    "DoubleGEM/v2v1_sp_0_000000.txt",
+    "DoubleGEM/v2v1_sp_0_000020.txt",
+    "DoubleGEM/v2v1_sp_0_000040.txt",
+    "DoubleGEM/v2v1_sp_0_000060.txt",
+    "DoubleGEM/v2v1_sp_0_000080.txt",
+    "DoubleGEM/v2v1_sp_0_000100.txt",
+    "DoubleGEM/v2v1_sp_0_000120.txt",
+    "DoubleGEM/v2v1_sp_0_000140.txt",
+    "DoubleGEM/v2v1_sp_0_000160.txt",
+    "DoubleGEM/v2v1_sp_0_000180.txt",
+    "DoubleGEM/v2v1_sp_0_000200.txt",
+    "DoubleGEM/v2v1_sp_1_000000.txt",
+    "DoubleGEM/v2v1_sp_1_000020.txt",
+    "DoubleGEM/v2v1_sp_1_000040.txt",
+    "DoubleGEM/v2v1_sp_1_000060.txt",
+    "DoubleGEM/v2v1_sp_1_000080.txt",
+    "DoubleGEM/v2v1_sp_1_000100.txt",
+    "DoubleGEM/v2v1_sp_1_000120.txt",
+    "DoubleGEM/v2v1_sp_1_000140.txt",
+    "DoubleGEM/v2v1_sp_1_000160.txt",
+    "DoubleGEM/v2v1_sp_1_000180.txt",
+    "DoubleGEM/v2v1_sp_1_000200.txt",
+    "ECSIM-PATCH-NOTE.md",
+    "command.txt",
+    "row.json",
+    "run.log",
+    "versions.txt"
+  ]
+}
+{
+  "case": "DoubleGEM",
+  "ranks": 32,
+  "layout": [
+    16,
+    2,
+    1
+  ],
+  "runtime_s": 404.7917229930172,
+  "exit": 0,
+  "completed": true,
+  "outputs": [
+    "DoubleGEM/ConservedQuantities.txt",
+    "DoubleGEM/DoubleGEM-Fields_000000.h5",
+    "DoubleGEM/DoubleGEM-Fields_000020.h5",
+    "DoubleGEM/DoubleGEM-Fields_000040.h5",
+    "DoubleGEM/DoubleGEM-Fields_000060.h5",
+    "DoubleGEM/DoubleGEM-Fields_000080.h5",
+    "DoubleGEM/DoubleGEM-Fields_000100.h5",
+    "DoubleGEM/DoubleGEM-Fields_000120.h5",
+    "DoubleGEM/DoubleGEM-Fields_000140.h5",
+    "DoubleGEM/DoubleGEM-Fields_000160.h5",
+    "DoubleGEM/DoubleGEM-Fields_000180.h5",
+    "DoubleGEM/DoubleGEM-Fields_000200.h5",
+    "DoubleGEM/DoubleGEM-Partcl_000000.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000000.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000020.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000040.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000060.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000080.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000100.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000120.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000140.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000160.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000180.h5",
+    "DoubleGEM/DoubleGEM-fieldB_000200.h5",
+    "DoubleGEM/SimulationData.txt",
+    "DoubleGEM/v2v1_sp_0_000000.txt",
+    "DoubleGEM/v2v1_sp_0_000020.txt",
+    "DoubleGEM/v2v1_sp_0_000040.txt",
+    "DoubleGEM/v2v1_sp_0_000060.txt",
+    "DoubleGEM/v2v1_sp_0_000080.txt",
+    "DoubleGEM/v2v1_sp_0_000100.txt",
+    "DoubleGEM/v2v1_sp_0_000120.txt",
+    "DoubleGEM/v2v1_sp_0_000140.txt",
+    "DoubleGEM/v2v1_sp_0_000160.txt",
+    "DoubleGEM/v2v1_sp_0_000180.txt",
+    "DoubleGEM/v2v1_sp_0_000200.txt",
+    "DoubleGEM/v2v1_sp_1_000000.txt",
+    "DoubleGEM/v2v1_sp_1_000020.txt",
+    "DoubleGEM/v2v1_sp_1_000040.txt",
+    "DoubleGEM/v2v1_sp_1_000060.txt",
+    "DoubleGEM/v2v1_sp_1_000080.txt",
+    "DoubleGEM/v2v1_sp_1_000100.txt",
+    "DoubleGEM/v2v1_sp_1_000120.txt",
+    "DoubleGEM/v2v1_sp_1_000140.txt",
+    "DoubleGEM/v2v1_sp_1_000160.txt",
+    "DoubleGEM/v2v1_sp_1_000180.txt",
+    "DoubleGEM/v2v1_sp_1_000200.txt"
+  ]
+}
+
+[scc@head:~/uwc-nix-work]$
+[scc@head:~/uwc-nix-work]$ cd ~/uwc-nix-work
+
+python3 - <<'PY'
+from pathlib import Path
+
+base = Path("submission")
+skip = {"hpl", "llama"}
+
+if not base.is_dir():
+    print("ERROR: submission/ directory not found")
+    raise SystemExit(1)
+
+files = sorted(
+    p for p in base.rglob("*")
+    if p.is_file()
+    and not any(part.lower() in skip for part in p.relative_to(base).parts)
+)
+
+print("=== SUBMISSION FILE INVENTORY ===")
+print(f"Total files: {len(files)}")
+
+for p in files:
+    try:
+        size = p.stat().st_size
+        flags = []
+        if size == 0:
+            flags.append("EMPTY")
+        if p.is_symlink():
+            flags.append("SYMLINK")
+        suffix = f" [{', '.join(flags)}]" if flags else ""
+        print(f"{p}  ({size:,} bytes){suffix}")
+    except OSError as e:
+        print(f"{p}  [ERROR: {e}]")
+
+print("\n=== README FILES ===")
+readmes = [p for p in files if p.name.lower().startswith("readme")]
+
+if not readmes:
+    print("No README files found.")
+else:
+    for p in readmes:
+        print(f"\n--- {p} ---")
+        try:
+            print(p.read_text(errors="replace"))
+        except OSError as e:
+            print(f"Could not read: {e}")
+
+print("\n=== EMPTY DIRECTORIES ===")
+dirs = sorted(
+    p for p in base.rglob("*")
+    if p.is_dir()
+    and not any(part.lower() in skip for part in p.relative_to(base).parts)
+)
+empty = [p for p in dirs if not any(p.iterdir())]
+if empty:
+    for p in empty:
+        print(p)
+else:
+    print("None found.")
+PY
+=== SUBMISSION FILE INVENTORY ===
+Total files: 1706
+submission/ecsim/README.md  (7,908 bytes)
+submission/ecsim/case-1-two_stream/data/ConservedQuantities.txt  (23,261 bytes)
+submission/ecsim/case-1-two_stream/data/SimulationData.txt  (1,243 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000000.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000006.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000012.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000018.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000024.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000030.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000036.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000042.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000048.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000054.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000060.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000066.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000072.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000078.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000084.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000090.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000096.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000102.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000108.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000114.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000120.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000126.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000132.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000138.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000144.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000150.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000156.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000162.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000168.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000174.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000180.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000186.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000192.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000198.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000204.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000210.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000216.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000222.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000228.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000234.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000240.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000246.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000252.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000258.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000264.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000270.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000276.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000282.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000288.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000294.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000300.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000306.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000312.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000318.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000324.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000330.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000336.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000342.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000348.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000354.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000360.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000366.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000372.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000378.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000384.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000390.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000396.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000402.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000408.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000414.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000420.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000426.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000432.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000438.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000444.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000450.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000456.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000462.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000468.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000474.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000480.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000486.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000492.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000498.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000504.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000510.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000516.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000522.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000528.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000534.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000540.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000546.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000552.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000558.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000564.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000570.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000576.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000582.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000588.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000594.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Fields_000600.h5  (307,080 bytes)
+submission/ecsim/case-1-two_stream/data/data-Partcl_000000.h5  (92,172,512 bytes)
+submission/ecsim/case-1-two_stream/data/data-Partcl_000600.h5  (92,172,512 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000000.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000006.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000012.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000018.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000024.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000030.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000036.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000042.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000048.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000054.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000060.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000066.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000072.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000078.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000084.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000090.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000096.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000102.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000108.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000114.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000120.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000126.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000132.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000138.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000144.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000150.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000156.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000162.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000168.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000174.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000180.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000186.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000192.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000198.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000204.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000210.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000216.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000222.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000228.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000234.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000240.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000246.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000252.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000258.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000264.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000270.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000276.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000282.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000288.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000294.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000300.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000306.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000312.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000318.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000324.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000330.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000336.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000342.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000348.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000354.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000360.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000366.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000372.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000378.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000384.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000390.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000396.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000402.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000408.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000414.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000420.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000426.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000432.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000438.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000444.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000450.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000456.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000462.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000468.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000474.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000480.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000486.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000492.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000498.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000504.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000510.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000516.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000522.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000528.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000534.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000540.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000546.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000552.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000558.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000564.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000570.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000576.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000582.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000588.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000594.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/data-fieldB_000600.h5  (11,296 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000000.txt  (559,044 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000006.txt  (559,024 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000012.txt  (559,046 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000018.txt  (559,192 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000024.txt  (559,187 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000030.txt  (559,023 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000036.txt  (559,100 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000042.txt  (559,090 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000048.txt  (559,137 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000054.txt  (559,237 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000060.txt  (559,089 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000066.txt  (559,124 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000072.txt  (559,205 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000078.txt  (559,275 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000084.txt  (559,058 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000090.txt  (559,140 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000096.txt  (559,190 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000102.txt  (559,104 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000108.txt  (559,207 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000114.txt  (559,313 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000120.txt  (559,477 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000126.txt  (559,455 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000132.txt  (559,630 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000138.txt  (559,740 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000144.txt  (559,945 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000150.txt  (560,258 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000156.txt  (560,863 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000162.txt  (561,612 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000168.txt  (562,717 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000174.txt  (564,001 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000180.txt  (565,681 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000186.txt  (567,417 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000192.txt  (569,521 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000198.txt  (572,358 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000204.txt  (575,930 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000210.txt  (580,471 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000216.txt  (585,624 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000222.txt  (592,282 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000228.txt  (599,182 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000234.txt  (605,505 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000240.txt  (611,091 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000246.txt  (615,724 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000252.txt  (617,367 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000258.txt  (618,156 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000264.txt  (616,907 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000270.txt  (614,730 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000276.txt  (612,781 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000282.txt  (611,386 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000288.txt  (610,655 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000294.txt  (610,823 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000300.txt  (611,671 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000306.txt  (613,326 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000312.txt  (614,948 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000318.txt  (617,177 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000324.txt  (619,818 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000330.txt  (623,592 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000336.txt  (627,605 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000342.txt  (633,154 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000348.txt  (639,672 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000354.txt  (644,075 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000360.txt  (645,008 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000366.txt  (643,609 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000372.txt  (640,891 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000378.txt  (636,702 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000384.txt  (628,538 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000390.txt  (618,733 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000396.txt  (614,645 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000402.txt  (617,089 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000408.txt  (620,244 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000414.txt  (624,136 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000420.txt  (628,860 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000426.txt  (633,433 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000432.txt  (634,622 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000438.txt  (634,358 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000444.txt  (631,628 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000450.txt  (629,544 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000456.txt  (628,714 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000462.txt  (624,819 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000468.txt  (618,659 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000474.txt  (617,467 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000480.txt  (620,534 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000486.txt  (624,079 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000492.txt  (626,361 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000498.txt  (626,399 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000504.txt  (627,838 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000510.txt  (629,844 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000516.txt  (629,694 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000522.txt  (626,879 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000528.txt  (624,661 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000534.txt  (626,523 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000540.txt  (629,225 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000546.txt  (629,197 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000552.txt  (627,816 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000558.txt  (625,534 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000564.txt  (623,553 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000570.txt  (622,436 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000576.txt  (623,070 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000582.txt  (622,976 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000588.txt  (621,643 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000594.txt  (620,129 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_0_000600.txt  (620,349 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000000.txt  (558,953 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000006.txt  (559,127 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000012.txt  (559,025 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000018.txt  (558,944 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000024.txt  (559,038 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000030.txt  (558,905 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000036.txt  (558,987 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000042.txt  (559,041 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000048.txt  (558,919 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000054.txt  (559,122 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000060.txt  (559,082 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000066.txt  (559,002 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000072.txt  (559,028 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000078.txt  (559,095 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000084.txt  (559,010 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000090.txt  (559,146 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000096.txt  (559,022 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000102.txt  (559,096 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000108.txt  (559,257 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000114.txt  (559,163 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000120.txt  (559,405 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000126.txt  (559,380 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000132.txt  (559,453 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000138.txt  (559,471 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000144.txt  (560,033 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000150.txt  (560,414 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000156.txt  (561,159 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000162.txt  (561,693 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000168.txt  (562,627 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000174.txt  (563,639 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000180.txt  (565,023 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000186.txt  (567,061 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000192.txt  (569,497 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000198.txt  (572,627 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000204.txt  (576,523 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000210.txt  (580,761 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000216.txt  (586,319 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000222.txt  (592,719 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000228.txt  (599,446 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000234.txt  (605,970 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000240.txt  (612,120 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000246.txt  (616,289 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000252.txt  (618,266 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000258.txt  (617,871 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000264.txt  (616,958 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000270.txt  (614,496 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000276.txt  (612,540 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000282.txt  (611,056 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000288.txt  (609,850 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000294.txt  (610,085 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000300.txt  (610,778 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000306.txt  (612,592 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000312.txt  (614,798 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000318.txt  (617,777 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000324.txt  (620,278 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000330.txt  (623,729 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000336.txt  (627,810 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000342.txt  (633,007 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000348.txt  (639,347 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000354.txt  (643,686 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000360.txt  (644,858 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000366.txt  (644,307 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000372.txt  (641,407 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000378.txt  (637,548 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000384.txt  (629,176 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000390.txt  (618,105 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000396.txt  (617,464 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000402.txt  (619,543 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000408.txt  (620,164 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000414.txt  (623,612 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000420.txt  (628,049 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000426.txt  (631,127 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000432.txt  (632,041 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000438.txt  (632,175 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000444.txt  (632,028 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000450.txt  (630,327 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000456.txt  (628,996 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000462.txt  (624,388 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000468.txt  (618,563 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000474.txt  (618,697 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000480.txt  (621,261 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000486.txt  (626,363 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000492.txt  (629,578 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000498.txt  (630,165 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000504.txt  (629,774 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000510.txt  (629,913 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000516.txt  (628,788 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000522.txt  (627,036 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000528.txt  (625,377 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000534.txt  (626,450 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000540.txt  (627,577 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000546.txt  (626,018 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000552.txt  (624,728 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000558.txt  (624,284 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000564.txt  (623,283 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000570.txt  (621,748 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000576.txt  (620,548 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000582.txt  (619,477 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000588.txt  (620,128 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000594.txt  (619,147 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_1_000600.txt  (619,531 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000000.txt  (525,318 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000006.txt  (525,319 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000012.txt  (525,327 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000018.txt  (525,330 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000024.txt  (525,330 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000030.txt  (525,333 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000036.txt  (525,331 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000042.txt  (525,333 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000048.txt  (525,331 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000054.txt  (525,316 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000060.txt  (525,318 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000066.txt  (525,320 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000072.txt  (525,324 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000078.txt  (525,328 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000084.txt  (525,330 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000090.txt  (525,332 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000096.txt  (525,330 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000102.txt  (525,328 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000108.txt  (525,326 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000114.txt  (525,315 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000120.txt  (525,316 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000126.txt  (525,313 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000132.txt  (525,314 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000138.txt  (525,319 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000144.txt  (525,320 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000150.txt  (525,318 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000156.txt  (525,319 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000162.txt  (525,316 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000168.txt  (525,316 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000174.txt  (525,315 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000180.txt  (525,326 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000186.txt  (525,325 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000192.txt  (525,328 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000198.txt  (525,318 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000204.txt  (525,323 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000210.txt  (525,340 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000216.txt  (525,377 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000222.txt  (525,375 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000228.txt  (525,373 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000234.txt  (525,372 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000240.txt  (525,406 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000246.txt  (525,422 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000252.txt  (525,457 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000258.txt  (525,467 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000264.txt  (525,484 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000270.txt  (525,482 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000276.txt  (525,488 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000282.txt  (525,509 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000288.txt  (525,509 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000294.txt  (525,529 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000300.txt  (525,548 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000306.txt  (525,546 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000312.txt  (525,568 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000318.txt  (525,573 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000324.txt  (525,571 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000330.txt  (525,574 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000336.txt  (525,563 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000342.txt  (525,556 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000348.txt  (525,542 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000354.txt  (525,539 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000360.txt  (525,532 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000366.txt  (525,547 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000372.txt  (525,549 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000378.txt  (525,549 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000384.txt  (525,552 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000390.txt  (525,546 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000396.txt  (525,527 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000402.txt  (525,525 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000408.txt  (525,509 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000414.txt  (525,500 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000420.txt  (525,506 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000426.txt  (525,494 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000432.txt  (525,497 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000438.txt  (525,496 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000444.txt  (525,515 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000450.txt  (525,497 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000456.txt  (525,490 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000462.txt  (525,485 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000468.txt  (525,516 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000474.txt  (525,537 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000480.txt  (525,546 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000486.txt  (525,559 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000492.txt  (525,569 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000498.txt  (525,571 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000504.txt  (525,565 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000510.txt  (525,585 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000516.txt  (525,604 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000522.txt  (525,616 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000528.txt  (525,618 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000534.txt  (525,616 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000540.txt  (525,650 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000546.txt  (525,678 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000552.txt  (525,687 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000558.txt  (525,705 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000564.txt  (525,700 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000570.txt  (525,699 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000576.txt  (525,685 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000582.txt  (525,708 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000588.txt  (525,708 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000594.txt  (525,708 bytes)
+submission/ecsim/case-1-two_stream/data/v2v1_sp_2_000600.txt  (525,713 bytes)
+submission/ecsim/case-1-two_stream/two_stream.inp  (7,843 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/ConservedQuantities.txt  (39,461 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000000.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000020.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000040.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000060.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000080.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000100.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000120.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000140.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000160.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000180.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Fields_000200.h5  (21,277,480 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-Partcl_000000.h5  (1,879,056,608 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000000.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000020.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000040.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000060.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000080.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000100.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000120.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000140.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000160.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000180.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/DoubleGEM-fieldB_000200.h5  (794,792 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/SimulationData.txt  (1,134 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000000.txt  (592,638 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000020.txt  (592,732 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000040.txt  (592,979 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000060.txt  (592,831 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000080.txt  (593,285 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000100.txt  (593,315 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000120.txt  (593,052 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000140.txt  (593,228 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000160.txt  (592,751 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000180.txt  (593,229 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_0_000200.txt  (593,253 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000000.txt  (526,347 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000020.txt  (526,358 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000040.txt  (526,364 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000060.txt  (526,369 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000080.txt  (526,374 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000100.txt  (526,403 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000120.txt  (526,418 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000140.txt  (526,421 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000160.txt  (526,420 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000180.txt  (526,459 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM/v2v1_sp_1_000200.txt  (526,463 bytes)
+submission/ecsim/case-2-DoubleGEM/DoubleGEM.inp  (6,348 bytes)
+submission/ecsim/case-3/CFI.inp  (7,909 bytes)
+submission/ecsim/case-3/data/ConservedQuantities.txt  (26,861 bytes)
+submission/ecsim/case-3/data/SimulationData.txt  (1,385 bytes)
+submission/ecsim/case-3/data/data-Fields_000000.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000006.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000012.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000018.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000024.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000030.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000036.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000042.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000048.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000054.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000060.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000066.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000072.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000078.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000084.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000090.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000096.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000102.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000108.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000114.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000120.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000126.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000132.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000138.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000144.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000150.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000156.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000162.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000168.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000174.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000180.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000186.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000192.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000198.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000204.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000210.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000216.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000222.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000228.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000234.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000240.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000246.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000252.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000258.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000264.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000270.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000276.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000282.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000288.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000294.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000300.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000306.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000312.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000318.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000324.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000330.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000336.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000342.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000348.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000354.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000360.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000366.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000372.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000378.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000384.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000390.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000396.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000402.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000408.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000414.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000420.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000426.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000432.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000438.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000444.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000450.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000456.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000462.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000468.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000474.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000480.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000486.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000492.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000498.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000504.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000510.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000516.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000522.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000528.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000534.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000540.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000546.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000552.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000558.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000564.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000570.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000576.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000582.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000588.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000594.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Fields_000600.h5  (18,738,440 bytes)
+submission/ecsim/case-3/data/data-Partcl_000000.h5  (5,872,038,440 bytes)
+submission/ecsim/case-3/data/data-Partcl_000600.h5  (5,872,038,440 bytes)
+submission/ecsim/case-3/data/data-fieldB_000000.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000006.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000012.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000018.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000024.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000030.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000036.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000042.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000048.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000054.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000060.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000066.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000072.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000078.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000084.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000090.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000096.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000102.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000108.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000114.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000120.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000126.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000132.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000138.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000144.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000150.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000156.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000162.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000168.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000174.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000180.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000186.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000192.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000198.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000204.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000210.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000216.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000222.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000228.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000234.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000240.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000246.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000252.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000258.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000264.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000270.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000276.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000282.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000288.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000294.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000300.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000306.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000312.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000318.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000324.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000330.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000336.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000342.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000348.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000354.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000360.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000366.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000372.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000378.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000384.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000390.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000396.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000402.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000408.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000414.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000420.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000426.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000432.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000438.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000444.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000450.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000456.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000462.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000468.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000474.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000480.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000486.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000492.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000498.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000504.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000510.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000516.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000522.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000528.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000534.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000540.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000546.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000552.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000558.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000564.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000570.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000576.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000582.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000588.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000594.h5  (401,576 bytes)
+submission/ecsim/case-3/data/data-fieldB_000600.h5  (401,576 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000000.txt  (842,374 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000006.txt  (841,930 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000012.txt  (841,543 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000018.txt  (841,446 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000024.txt  (841,925 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000030.txt  (842,063 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000036.txt  (842,040 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000042.txt  (842,364 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000048.txt  (841,648 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000054.txt  (841,905 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000060.txt  (841,612 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000066.txt  (842,367 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000072.txt  (842,877 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000078.txt  (843,291 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000084.txt  (843,590 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000090.txt  (844,127 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000096.txt  (844,956 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000102.txt  (847,255 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000108.txt  (851,165 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000114.txt  (854,634 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000120.txt  (860,132 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000126.txt  (866,304 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000132.txt  (873,753 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000138.txt  (879,858 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000144.txt  (885,723 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000150.txt  (892,177 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000156.txt  (898,017 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000162.txt  (904,205 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000168.txt  (908,146 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000174.txt  (911,612 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000180.txt  (915,053 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000186.txt  (919,474 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000192.txt  (922,114 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000198.txt  (925,830 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000204.txt  (928,607 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000210.txt  (931,979 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000216.txt  (935,212 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000222.txt  (936,855 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000228.txt  (940,399 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000234.txt  (941,516 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000240.txt  (944,020 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000246.txt  (945,898 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000252.txt  (947,902 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000258.txt  (950,624 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000264.txt  (952,194 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000270.txt  (953,124 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000276.txt  (955,858 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000282.txt  (956,773 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000288.txt  (959,511 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000294.txt  (961,113 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000300.txt  (963,847 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000306.txt  (965,028 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000312.txt  (965,870 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000318.txt  (967,365 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000324.txt  (967,733 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000330.txt  (968,538 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000336.txt  (968,867 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000342.txt  (969,726 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000348.txt  (970,164 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000354.txt  (970,614 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000360.txt  (971,455 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000366.txt  (971,926 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000372.txt  (971,780 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000378.txt  (973,186 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000384.txt  (974,768 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000390.txt  (976,449 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000396.txt  (977,379 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000402.txt  (977,945 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000408.txt  (978,342 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000414.txt  (978,044 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000420.txt  (978,682 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000426.txt  (980,214 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000432.txt  (980,957 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000438.txt  (981,218 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000444.txt  (982,144 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000450.txt  (982,430 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000456.txt  (983,796 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000462.txt  (984,038 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000468.txt  (985,404 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000474.txt  (986,450 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000480.txt  (986,458 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000486.txt  (987,129 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000492.txt  (987,799 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000498.txt  (989,242 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000504.txt  (989,607 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000510.txt  (989,862 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000516.txt  (990,610 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000522.txt  (991,046 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000528.txt  (991,419 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000534.txt  (992,003 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000540.txt  (993,613 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000546.txt  (993,629 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000552.txt  (994,493 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000558.txt  (995,257 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000564.txt  (996,069 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000570.txt  (996,456 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000576.txt  (997,033 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000582.txt  (997,967 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000588.txt  (999,053 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000594.txt  (999,117 bytes)
+submission/ecsim/case-3/data/v2v1_sp_0_000600.txt  (999,944 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000000.txt  (528,591 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000006.txt  (528,604 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000012.txt  (528,606 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000018.txt  (528,611 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000024.txt  (528,606 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000030.txt  (528,609 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000036.txt  (528,622 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000042.txt  (528,610 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000048.txt  (528,592 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000054.txt  (528,597 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000060.txt  (528,607 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000066.txt  (528,595 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000072.txt  (528,598 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000078.txt  (528,603 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000084.txt  (528,592 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000090.txt  (528,592 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000096.txt  (528,602 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000102.txt  (528,606 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000108.txt  (528,613 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000114.txt  (528,615 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000120.txt  (528,605 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000126.txt  (528,615 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000132.txt  (528,618 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000138.txt  (528,609 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000144.txt  (528,641 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000150.txt  (528,633 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000156.txt  (528,633 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000162.txt  (528,628 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000168.txt  (528,652 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000174.txt  (528,622 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000180.txt  (528,628 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000186.txt  (528,617 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000192.txt  (528,619 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000198.txt  (528,609 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000204.txt  (528,630 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000210.txt  (528,636 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000216.txt  (528,599 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000222.txt  (528,622 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000228.txt  (528,642 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000234.txt  (528,650 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000240.txt  (528,682 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000246.txt  (528,679 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000252.txt  (528,660 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000258.txt  (528,677 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000264.txt  (528,706 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000270.txt  (528,744 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000276.txt  (528,726 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000282.txt  (528,726 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000288.txt  (528,698 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000294.txt  (528,729 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000300.txt  (528,737 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000306.txt  (528,747 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000312.txt  (528,723 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000318.txt  (528,746 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000324.txt  (528,730 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000330.txt  (528,704 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000336.txt  (528,743 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000342.txt  (528,734 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000348.txt  (528,751 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000354.txt  (528,777 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000360.txt  (528,761 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000366.txt  (528,760 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000372.txt  (528,759 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000378.txt  (528,799 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000384.txt  (528,807 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000390.txt  (528,794 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000396.txt  (528,853 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000402.txt  (528,880 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000408.txt  (528,864 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000414.txt  (528,855 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000420.txt  (528,853 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000426.txt  (528,860 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000432.txt  (528,876 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000438.txt  (528,880 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000444.txt  (528,890 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000450.txt  (528,899 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000456.txt  (528,898 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000462.txt  (528,896 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000468.txt  (528,933 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000474.txt  (528,924 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000480.txt  (528,946 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000486.txt  (528,929 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000492.txt  (528,972 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000498.txt  (528,974 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000504.txt  (528,974 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000510.txt  (528,960 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000516.txt  (528,961 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000522.txt  (528,965 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000528.txt  (528,973 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000534.txt  (528,985 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000540.txt  (528,988 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000546.txt  (528,976 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000552.txt  (529,023 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000558.txt  (529,011 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000564.txt  (529,007 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000570.txt  (529,040 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000576.txt  (529,059 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000582.txt  (529,048 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000588.txt  (529,026 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000594.txt  (529,060 bytes)
+submission/ecsim/case-3/data/v2v1_sp_1_000600.txt  (529,029 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000000.txt  (841,716 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000006.txt  (841,057 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000012.txt  (841,863 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000018.txt  (841,896 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000024.txt  (841,321 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000030.txt  (842,091 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000036.txt  (841,868 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000042.txt  (842,134 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000048.txt  (842,470 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000054.txt  (841,540 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000060.txt  (842,282 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000066.txt  (842,523 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000072.txt  (842,972 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000078.txt  (842,523 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000084.txt  (843,370 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000090.txt  (843,953 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000096.txt  (845,524 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000102.txt  (847,912 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000108.txt  (850,456 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000114.txt  (854,981 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000120.txt  (859,806 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000126.txt  (865,360 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000132.txt  (871,506 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000138.txt  (878,200 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000144.txt  (883,991 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000150.txt  (889,183 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000156.txt  (894,924 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000162.txt  (901,118 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000168.txt  (906,021 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000174.txt  (911,068 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000180.txt  (914,661 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000186.txt  (919,547 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000192.txt  (923,402 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000198.txt  (926,761 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000204.txt  (929,228 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000210.txt  (930,631 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000216.txt  (932,589 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000222.txt  (934,999 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000228.txt  (937,715 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000234.txt  (939,616 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000240.txt  (941,838 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000246.txt  (943,558 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000252.txt  (944,881 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000258.txt  (947,305 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000264.txt  (949,534 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000270.txt  (951,936 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000276.txt  (954,067 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000282.txt  (955,681 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000288.txt  (956,253 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000294.txt  (957,693 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000300.txt  (959,313 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000306.txt  (961,803 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000312.txt  (962,636 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000318.txt  (964,674 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000324.txt  (965,152 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000330.txt  (966,223 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000336.txt  (967,212 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000342.txt  (968,567 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000348.txt  (969,043 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000354.txt  (970,218 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000360.txt  (970,695 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000366.txt  (971,564 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000372.txt  (972,517 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000378.txt  (973,596 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000384.txt  (973,904 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000390.txt  (974,962 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000396.txt  (975,068 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000402.txt  (974,643 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000408.txt  (976,226 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000414.txt  (977,110 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000420.txt  (976,959 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000426.txt  (978,229 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000432.txt  (978,999 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000438.txt  (979,296 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000444.txt  (980,670 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000450.txt  (982,317 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000456.txt  (983,895 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000462.txt  (984,178 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000468.txt  (984,573 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000474.txt  (984,973 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000480.txt  (985,778 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000486.txt  (986,861 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000492.txt  (987,168 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000498.txt  (987,855 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000504.txt  (988,533 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000510.txt  (988,401 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000516.txt  (990,055 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000522.txt  (991,117 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000528.txt  (992,017 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000534.txt  (992,530 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000540.txt  (993,045 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000546.txt  (993,450 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000552.txt  (994,877 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000558.txt  (995,595 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000564.txt  (995,814 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000570.txt  (997,482 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000576.txt  (997,941 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000582.txt  (998,364 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000588.txt  (999,306 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000594.txt  (1,000,188 bytes)
+submission/ecsim/case-3/data/v2v1_sp_2_000600.txt  (1,000,479 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000000.txt  (528,564 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000006.txt  (528,560 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000012.txt  (528,566 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000018.txt  (528,547 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000024.txt  (528,544 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000030.txt  (528,542 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000036.txt  (528,559 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000042.txt  (528,569 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000048.txt  (528,572 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000054.txt  (528,559 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000060.txt  (528,569 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000066.txt  (528,567 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000072.txt  (528,573 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000078.txt  (528,562 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000084.txt  (528,550 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000090.txt  (528,558 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000096.txt  (528,591 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000102.txt  (528,581 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000108.txt  (528,581 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000114.txt  (528,570 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000120.txt  (528,557 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000126.txt  (528,571 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000132.txt  (528,557 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000138.txt  (528,566 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000144.txt  (528,568 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000150.txt  (528,602 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000156.txt  (528,575 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000162.txt  (528,576 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000168.txt  (528,561 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000174.txt  (528,566 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000180.txt  (528,579 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000186.txt  (528,588 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000192.txt  (528,591 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000198.txt  (528,628 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000204.txt  (528,620 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000210.txt  (528,602 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000216.txt  (528,607 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000222.txt  (528,611 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000228.txt  (528,605 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000234.txt  (528,599 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000240.txt  (528,598 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000246.txt  (528,618 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000252.txt  (528,618 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000258.txt  (528,621 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000264.txt  (528,638 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000270.txt  (528,647 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000276.txt  (528,664 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000282.txt  (528,658 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000288.txt  (528,660 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000294.txt  (528,670 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000300.txt  (528,663 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000306.txt  (528,667 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000312.txt  (528,652 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000318.txt  (528,671 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000324.txt  (528,669 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000330.txt  (528,654 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000336.txt  (528,677 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000342.txt  (528,692 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000348.txt  (528,688 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000354.txt  (528,693 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000360.txt  (528,702 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000366.txt  (528,727 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000372.txt  (528,729 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000378.txt  (528,730 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000384.txt  (528,704 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000390.txt  (528,740 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000396.txt  (528,764 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000402.txt  (528,751 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000408.txt  (528,761 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000414.txt  (528,750 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000420.txt  (528,753 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000426.txt  (528,764 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000432.txt  (528,793 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000438.txt  (528,797 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000444.txt  (528,798 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000450.txt  (528,809 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000456.txt  (528,832 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000462.txt  (528,854 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000468.txt  (528,861 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000474.txt  (528,871 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000480.txt  (528,878 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000486.txt  (528,887 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000492.txt  (528,891 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000498.txt  (528,841 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000504.txt  (528,863 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000510.txt  (528,859 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000516.txt  (528,877 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000522.txt  (528,892 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000528.txt  (528,867 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000534.txt  (528,870 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000540.txt  (528,866 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000546.txt  (528,907 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000552.txt  (528,958 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000558.txt  (528,954 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000564.txt  (528,970 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000570.txt  (528,984 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000576.txt  (528,961 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000582.txt  (528,984 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000588.txt  (529,007 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000594.txt  (529,031 bytes)
+submission/ecsim/case-3/data/v2v1_sp_3_000600.txt  (529,014 bytes)
+submission/ecsim/ecsim-handin/README.md  (4,931 bytes)
+submission/ecsim/ecsim-handin/case-1-two_stream/job-115-1r.log  (462,357 bytes)
+submission/ecsim/ecsim-handin/case-2-DoubleGEM/job-124-32r-8x4x1.log  (175,388 bytes)
+submission/ecsim/ecsim-handin/case-3-CFI/job-127-32r-8x4x1.log  (489,480 bytes)
+submission/ecsim/ecsim-trial-logs/job-116-4r-timeout.log  (224,743 bytes)
+submission/ecsim/ecsim-trial-logs/job-120-4r-bound.log  (464,643 bytes)
+submission/ecsim/ecsim-trial-logs/job-121-1r.log  (172,225 bytes)
+submission/ecsim/ecsim-trial-logs/job-122-8r-8x1x1.log  (153,333 bytes)
+submission/ecsim/ecsim-trial-logs/job-123-8r-4x2x1.log  (173,457 bytes)
+submission/ecsim/logs/cfi-job-127.log  (489,480 bytes)
+submission/ecsim/logs/doublegem-1r-01/command.txt  (117 bytes)
+submission/ecsim/logs/doublegem-1r-01/result.json  (2,570 bytes)
+submission/ecsim/logs/doublegem-1r-01/row.json  (2,091 bytes)
+submission/ecsim/logs/doublegem-1r-01/run.log  (172,225 bytes)
+submission/ecsim/logs/doublegem-32r-2n-20261208-030825/command.txt  (118 bytes)
+submission/ecsim/logs/doublegem-32r-2n-20261208-030825/result.json  (2,588 bytes)
+submission/ecsim/logs/doublegem-32r-2n-20261208-030825/row.json  (2,092 bytes)
+submission/ecsim/logs/doublegem-32r-2n-20261208-030825/run.log  (175,388 bytes)
+submission/ecsim/logs/doublegem-8r-1n-20261208-012155/command.txt  (117 bytes)
+submission/ecsim/logs/doublegem-8r-1n-20261208-012155/result.json  (2,587 bytes)
+submission/ecsim/logs/doublegem-8r-1n-20261208-012155/row.json  (2,092 bytes)
+submission/ecsim/logs/doublegem-8r-1n-20261208-012155/run.log  (153,333 bytes)
+submission/ecsim/logs/doublegem-8r-4x2x1-20261208-020050/command.txt  (117 bytes)
+submission/ecsim/logs/doublegem-8r-4x2x1-20261208-020050/result.json  (2,590 bytes)
+submission/ecsim/logs/doublegem-8r-4x2x1-20261208-020050/row.json  (2,092 bytes)
+submission/ecsim/logs/doublegem-8r-4x2x1-20261208-020050/run.log  (173,457 bytes)
+submission/ecsim/logs/slurm-115.out  (15,338 bytes)
+submission/ecsim/logs/slurm-116.out  (293 bytes)
+submission/ecsim/logs/slurm-120.out  (15,345 bytes)
+submission/ecsim/logs/slurm-121.out  (2,105 bytes)
+submission/ecsim/logs/slurm-122.out  (2,138 bytes)
+submission/ecsim/logs/slurm-123.out  (2,144 bytes)
+submission/ecsim/logs/slurm-124.out  (2,141 bytes)
+submission/ecsim/logs/slurm-accounting.txt  (1,403 bytes)
+submission/ecsim/logs/two-stream-1r-01/command.txt  (118 bytes)
+submission/ecsim/logs/two-stream-1r-01/result.json  (17,650 bytes)
+submission/ecsim/logs/two-stream-1r-01/row.json  (17,169 bytes)
+submission/ecsim/logs/two-stream-1r-01/run.log  (462,357 bytes)
+submission/ecsim/logs/two-stream-4r-1n-01/command.txt  (118 bytes)
+submission/ecsim/logs/two-stream-4r-1n-01/run.log  (224,743 bytes)
+submission/ecsim/logs/two-stream-4r-1n-02/command.txt  (118 bytes)
+submission/ecsim/logs/two-stream-4r-1n-02/result.json  (17,654 bytes)
+submission/ecsim/logs/two-stream-4r-1n-02/row.json  (17,170 bytes)
+submission/ecsim/logs/two-stream-4r-1n-02/run.log  (464,643 bytes)
+submission/ecsim-final/README.md  (6,497 bytes)
+submission/ecsim-final/case-1-two_stream.txt  (462,357 bytes)
+submission/ecsim-final/case-2-DoubleGEM.txt  (175,388 bytes)
+submission/ecsim-final/case-3-CFI.txt  (489,480 bytes)
+submission/exahype/README.md  (2,943 bytes)
+submission/exahype/benchmark1/acoustic-1node.mp4  (155,650 bytes)
+submission/exahype/benchmark1/benchmark1-best-run.txt  (992,881 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/b1/threads-1.log  (958,584 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/b1/threads-16.log  (1,053,797 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/b1/threads-2.log  (977,510 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/b1/threads-4.log  (992,881 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/b1/threads-8.log  (1,018,658 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/benchmark1-scaling.pdf  (14,834 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/benchmark1-scaling.png  (32,259 bytes)
+submission/exahype/benchmark1/benchmark1-scaling-plots/log.md  (281 bytes)
+submission/exahype/benchmark1/benchmark1-scaling.md  (540 bytes)
+submission/exahype/benchmark2/benchmark2-best-run.txt  (2,348,021 bytes)
+submission/exahype/benchmark2/benchmark2-gauge-wave.mp4  (65,176 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/b2/r16-t2.log  (2,327,564 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/b2/r2-t16.log  (2,322,046 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/b2/r32-t1.log  (2,348,021 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/b2/r4-t8.log  (2,317,847 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/b2/r8-t4.log  (2,322,439 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/benchmark2-scaling.pdf  (13,843 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/benchmark2-scaling.png  (28,470 bytes)
+submission/exahype/benchmark2/benchmark2-scaling-plots/log.md  (281 bytes)
+submission/exahype/benchmark2/benchmark2-scaling.md  (473 bytes)
+submission/hpcg/gnu/HPCG-Benchmark_3.1_2026-12-07_14-41-01.txt  (6,394 bytes)
+submission/hpcg/gnu/README.md  (1,344 bytes)
+submission/hpcg/gnu/build-recipe  (4,354 bytes)
+submission/hpcg/gnu/hpcg.dat  (61 bytes)
+submission/hpcg/gnu/hpcg20261207T140633.txt  (1,882 bytes)
+submission/hpcg/gnu/provenance.json  (664 bytes)
+submission/hpcg/gnu/xhpcg  (215,392 bytes)
+submission/hpcg/intel/README.md  (2,030 bytes)
+submission/hpcg/intel/build-recipe  (6,578 bytes)
+submission/hpcg/intel/hpcg.dat  (61 bytes)
+submission/hpcg/intel/hpcg20261207T144153.txt  (2,397 bytes)
+submission/hpcg/intel/n128-48p-1t_V3.1_2026-12-07_15-15-38.txt  (6,133 bytes)
+submission/hpcg/intel/origin.json  (390 bytes)
+submission/hpcg/intel/provenance.json  (832 bytes)
+submission/hpcg/intel/xhpcg  (586,560 bytes)
+submission/io500/optimised-12ranks/config.ini  (2,197 bytes)
+submission/io500/optimised-12ranks/io500-compute1-2026.12.10-06.35.19.tgz  (11,697 bytes)
+submission/io500/optimised-12ranks/io500.sh  (2,844 bytes)
+submission/io500/optimised-18ranks/config.ini  (2,197 bytes)
+submission/io500/optimised-18ranks/io500-compute1-2026.12.10-06.59.17.tgz  (12,927 bytes)
+submission/io500/optimised-18ranks/io500.sh  (2,844 bytes)
+submission/io500/optimised-18ranks-64threads/config.ini  (2,201 bytes)
+submission/io500/optimised-18ranks-64threads/io500-compute1-2026.12.10-07.29.54.tgz  (12,938 bytes)
+submission/io500/optimised-18ranks-64threads/io500.sh  (2,844 bytes)
+submission/io500-resubmission/config.ini  (2,158 bytes)
+submission/io500-resubmission/diagnostics/ior-noalign-stress.log  (2,477 bytes)
+submission/io500-resubmission/diagnostics/ior-optimized-stress-2.log  (2,489 bytes)
+submission/io500-resubmission/diagnostics/ior-optimized-stress.log  (2,483 bytes)
+submission/io500-resubmission/diagnostics/ior-sync-test-1.log  (2,581 bytes)
+submission/io500-resubmission/diagnostics/ior-sync-test-2.log  (2,581 bytes)
+submission/io500-resubmission/diagnostics/ior-sync-test-3.log  (2,582 bytes)
+submission/io500-resubmission/io500-compute1-2026.12.08-19.37.43.tgz  (9,912 bytes)
+submission/io500-resubmission/io500-storage.md  (12,548 bytes)
+submission/io500-resubmission/io500.sh  (2,843 bytes)
+submission/io500-resubmission/provenance/executable-path.txt  (69 bytes)
+submission/io500-resubmission/provenance/filesystems.txt  (1,194 bytes)
+submission/io500-resubmission/provenance/nfs-exports.txt  (906 bytes)
+submission/io500-resubmission/provenance/nfs-mounts.txt  (824 bytes)
+submission/io500-resubmission/provenance/package-commit.txt  (41 bytes)
+submission/io500-resubmission/provenance/package-path.txt  (54 bytes)
+submission/io500-resubmission/provenance/slurm-accounting.txt  (560 bytes)
+submission/io500-resubmission/provenance/storage-hardware.txt  (401 bytes)
+submission/io500-resubmission/results/config-orig.ini  (2,158 bytes)
+submission/io500-resubmission/results/config.ini  (2,158 bytes)
+submission/io500-resubmission/results/find.csv  (629 bytes)
+submission/io500-resubmission/results/ior-easy-read.csv  (529 bytes)
+submission/io500-resubmission/results/ior-easy-read.txt  (2,014 bytes)
+submission/io500-resubmission/results/ior-easy-write.csv  (535 bytes)
+submission/io500-resubmission/results/ior-easy-write.txt  (2,241 bytes)
+submission/io500-resubmission/results/ior-hard-read.csv  (529 bytes)
+submission/io500-resubmission/results/ior-hard-read.txt  (2,002 bytes)
+submission/io500-resubmission/results/ior-hard-write.csv  (535 bytes)
+submission/io500-resubmission/results/ior-hard-write.txt  (2,232 bytes)
+submission/io500-resubmission/results/ior-rnd4K-easy-read.csv  (529 bytes)
+submission/io500-resubmission/results/ior-rnd4K-easy-read.txt  (2,199 bytes)
+submission/io500-resubmission/results/mdtest-easy-delete.csv  (852 bytes)
+submission/io500-resubmission/results/mdtest-easy-delete.txt  (2,310 bytes)
+submission/io500-resubmission/results/mdtest-easy-stat.csv  (820 bytes)
+submission/io500-resubmission/results/mdtest-easy-stat.txt  (2,308 bytes)
+submission/io500-resubmission/results/mdtest-easy-write.csv  (852 bytes)
+submission/io500-resubmission/results/mdtest-easy-write.txt  (2,385 bytes)
+submission/io500-resubmission/results/mdtest-hard-delete.csv  (851 bytes)
+submission/io500-resubmission/results/mdtest-hard-delete.txt  (2,327 bytes)
+submission/io500-resubmission/results/mdtest-hard-read.csv  (819 bytes)
+submission/io500-resubmission/results/mdtest-hard-read.txt  (2,330 bytes)
+submission/io500-resubmission/results/mdtest-hard-stat.csv  (819 bytes)
+submission/io500-resubmission/results/mdtest-hard-stat.txt  (2,325 bytes)
+submission/io500-resubmission/results/mdtest-hard-write.csv  (851 bytes)
+submission/io500-resubmission/results/mdtest-hard-write.txt  (2,401 bytes)
+submission/io500-resubmission/results/result.txt  (7,876 bytes)
+submission/io500-resubmission/results/result_summary.txt  (1,151 bytes)
+submission/io500-resubmission/results/slurm-168.out  (797,717 bytes)
+submission/io500-resubmission/results/slurm_script  (2,843 bytes)
+submission/io500-resubmission/results/timestampfile  (0 bytes) [EMPTY]
+submission/io500-resubmission/slurm-168.out  (797,717 bytes)
+submission/llama-improved/config.yaml  (219 bytes)
+submission/llama-improved/recipe.txt  (116 bytes)
+submission/llama-improved/report.md  (664 bytes)
+submission/llama-improved/results_t12/summary.txt  (317 bytes)
+submission/llama-improved/results_t12/t1-a.log  (2,673 bytes)
+submission/llama-improved/results_t12/t1-b.log  (2,669 bytes)
+submission/llama-improved/results_t12/t2-a.log  (632 bytes)
+submission/llama-improved/results_t12/t2-b.log  (632 bytes)
+submission/llama-improved/results_t3/summary.txt  (170 bytes)
+submission/llama-improved/results_t3/t3.log  (1,054 bytes)
+submission/llama-improved/setup.md  (541 bytes)
+submission/matlab/baseline/serial-10000-compute2.txt  (638 bytes)
+submission/matlab/baseline/serial-10000.txt  (638 bytes)
+submission/matlab/experiments/parallel/parallel-100000-48-workers.txt  (756 bytes)
+submission/matlab/experiments/parallel/parallel-1375000-48-workers.txt  (769 bytes)
+submission/matlab/experiments/parallel/parallel-1375000-batched.txt  (769 bytes)
+submission/matlab/experiments/parallel/parallel-1375000-numeric.txt  (769 bytes)
+submission/matlab/experiments/parallel/parallel-1375000-prefilter.txt  (769 bytes)
+submission/matlab/experiments/parallel/parallel-1425000-uint8.txt  (769 bytes)
+submission/matlab/experiments/parallel/parallel-1500000-48-workers.txt  (1,826 bytes)
+submission/matlab/experiments/serial/serial-100000-uint8.txt  (645 bytes)
+submission/matlab/experiments/serial/serial-1375000-compute2.txt  (442 bytes)
+submission/matlab/experiments/serial/serial-250000-compute2.txt  (649 bytes)
+submission/matlab/final/best-run.txt  (769 bytes)
+submission/matlab/final/reproduction-command.txt  (103 bytes)
+submission/matlab/final/slurm-job.txt  (575 bytes)
+submission/matlab/optimised/serial-10000-compute2.txt  (638 bytes)
+submission/matlab/optimised/serial-100000-compute1.txt  (645 bytes)
+submission/matlab/optimised/serial-100000-compute2.txt  (645 bytes)
+submission/matlab/provenance/communicatingJobWrapper.sh  (3,334 bytes)
+submission/matlab/provenance/matlab.nix  (2,487 bytes)
+submission/matlab/provenance/runner-changes.diff  (1,230 bytes)
+submission/matlab/provenance/slurm-nodes.txt  (449 bytes)
+submission/matlab/provenance/slurm-plugin-commit.txt  (41 bytes)
+submission/matlab/provenance/source-verification.txt  (1,443 bytes)
+submission/matlab/provenance/uwc-slurm.mlsettings  (5,366 bytes)
+submission/matlab/scripts/run-matlab.sh  (528 bytes)
+submission/matlab/scripts/start-license-manager.sh  (513 bytes)
+submission/matlab/source/checkSkyContamination_parallel.m  (2,060 bytes)
+submission/matlab/source/checkSkyContamination_serial.m  (1,641 bytes)
+submission/matlab/source/generateSatellites.m  (944 bytes)
+submission/matlab/source/runBenchmark.m  (2,495 bytes)
+submission/matlab/source/skyPosition.m  (1,432 bytes)
+submission/matlab/source/streakScore.m  (764 bytes)
+submission/matlab/validation-permanent-48-workers.log  (640 bytes)
+submission/matlab/visualisation/satellite-skyplot.png  (369,084 bytes)
+submission/matlab/visualisation/visualiseSatellites.m  (1,939 bytes)
+submission/specfem3d/README.md  (2,785 bytes)
+submission/specfem3d/baseline/DATA/CMTSOLUTION  (366 bytes)
+submission/specfem3d/baseline/DATA/Par_file  (18,163 bytes)
+submission/specfem3d/baseline/DATA/STATIONS  (215 bytes)
+submission/specfem3d/baseline/DATA/STATIONS_FILTERED  (700 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/Mesh_Par_file  (3,815 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/flat1.dat  (28 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/flat2.dat  (28 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/flat3.dat  (28 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/flat4.dat  (24 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/flat5.dat  (8 bytes)
+submission/specfem3d/baseline/DATA/meshfem3D_files/interfaces.dat  (482 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/output_generate_databases.txt  (12,674 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/output_list_sources.txt  (79 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/output_list_stations.txt  (565 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/output_meshfem3D.txt  (14,787 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/output_solver.txt  (72,852 bytes)
+submission/specfem3d/baseline/OUTPUT_FILES/seismograms.h5  (497,712 bytes)
+submission/specfem3d/baseline/commands.txt  (813 bytes)
+submission/specfem3d/baseline/result.json  (5,413 bytes)
+submission/specfem3d/baseline/run.json  (137 bytes)
+submission/specfem3d/baseline/timing.json  (68 bytes)
+submission/specfem3d/bin/xgenerate_databases  (1,434,432 bytes)
+submission/specfem3d/bin/xmeshfem3D  (859,712 bytes)
+submission/specfem3d/bin/xspecfem3D  (3,111,960 bytes)
+submission/specfem3d/heavy/DATA/CMTSOLUTION  (366 bytes)
+submission/specfem3d/heavy/DATA/Par_file  (18,166 bytes)
+submission/specfem3d/heavy/DATA/STATIONS  (215 bytes)
+submission/specfem3d/heavy/DATA/STATIONS_FILTERED  (700 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/Mesh_Par_file  (3,821 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/flat1.dat  (28 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/flat2.dat  (28 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/flat3.dat  (28 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/flat4.dat  (24 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/flat5.dat  (8 bytes)
+submission/specfem3d/heavy/DATA/meshfem3D_files/interfaces.dat  (482 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/output_generate_databases.txt  (12,740 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/output_list_sources.txt  (79 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/output_list_stations.txt  (565 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/output_meshfem3D.txt  (14,787 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/output_solver.txt  (59,314 bytes)
+submission/specfem3d/heavy/OUTPUT_FILES/seismograms.h5  (388,912 bytes)
+submission/specfem3d/heavy/commands.txt  (795 bytes)
+submission/specfem3d/heavy/result.json  (4,570 bytes)
+submission/specfem3d/heavy/run.json  (134 bytes)
+submission/specfem3d/heavy/timing.json  (68 bytes)
+submission/specfem3d/provenance/dependency-tree.txt  (31,507 bytes)
+submission/specfem3d/provenance/linked-libraries.txt  (5,564 bytes)
+submission/specfem3d/provenance/slurm-accounting.txt  (790 bytes)
+submission/specfem3d/scripts/0001-fix-hdf5-integer-attribute.patch  (1,185 bytes)
+submission/specfem3d/scripts/ORKNEY-PATCH-NOTE.md  (729 bytes)
+submission/specfem3d/scripts/build-specfem3d.sh  (159 bytes)
+submission/specfem3d/scripts/effective-Makefile  (17,414 bytes)
+submission/specfem3d/visualisation/orkney-surface.mp4  (749,398 bytes)
+submission/wrf/.~README.md  (4,015 bytes)
+submission/wrf/OPTIMISATION.md  (5,116 bytes)
+submission/wrf/README.md  (4,015 bytes)
+submission/wrf/build/benchmark.nix  (2,914 bytes)
+submission/wrf/build/case.py  (14,705 bytes)
+submission/wrf/build/effective-CMakeCache.txt  (32,772 bytes)
+submission/wrf/build/effective-wrf_config.cmake  (1,768 bytes)
+submission/wrf/build/flake.lock  (564 bytes)
+submission/wrf/build/flake.nix  (5,138 bytes)
+submission/wrf/build/input-formats.txt  (18 bytes)
+submission/wrf/build/ndown-linkage.log  (5,726 bytes)
+submission/wrf/build/real-linkage.log  (5,726 bytes)
+submission/wrf/build/recipe.nix  (4,347 bytes)
+submission/wrf/build/tc-linkage.log  (5,726 bytes)
+submission/wrf/build/wrf-linkage.log  (5,726 bytes)
+submission/wrf/logs/16ranks/run-1node-16ranks.slurm  (2,684 bytes)
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-303.err  (2,139 bytes)
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-303.out  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-306.err  (63 bytes)
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-306.out  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-307.err  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-307.out  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-308.err  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-308.out  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-309.err  (0 bytes) [EMPTY]
+submission/wrf/logs/16ranks/uwc-wrf-16ranks-309.out  (89 bytes)
+submission/wrf/resubmission/1-node/PASS  (82 bytes)
+submission/wrf/resubmission/1-node/benchmark.nix  (2,914 bytes)
+submission/wrf/resubmission/1-node/case.py  (14,705 bytes)
+submission/wrf/resubmission/1-node/diffwrf_output.txt  (1,432 bytes)
+submission/wrf/resubmission/1-node/flake.lock  (564 bytes)
+submission/wrf/resubmission/1-node/flake.nix  (5,138 bytes)
+submission/wrf/resubmission/1-node/launch-command.txt  (184 bytes)
+submission/wrf/resubmission/1-node/mean-step-time.txt  (7 bytes)
+submission/wrf/resubmission/1-node/metadata.txt  (348 bytes)
+submission/wrf/resubmission/1-node/mpi-version.txt  (123 bytes)
+submission/wrf/resubmission/1-node/namelist_and_mpirun.txt  (3,900 bytes)
+submission/wrf/resubmission/1-node/recipe.nix  (4,347 bytes)
+submission/wrf/resubmission/1-node/rsl.error.0000  (57,649 bytes)
+submission/wrf/resubmission/1-node/rsl.out.0000  (55,909 bytes)
+submission/wrf/resubmission/1-node/rsl_out_0000_and_walltime.txt  (56,043 bytes)
+submission/wrf/task1/1-node/PASS  (110 bytes)
+submission/wrf/task1/1-node/correctness.txt  (1,752 bytes)
+submission/wrf/task1/1-node/exit-code  (2 bytes)
+submission/wrf/task1/1-node/launch-command.txt  (184 bytes)
+submission/wrf/task1/1-node/mean-step-time.txt  (42 bytes)
+submission/wrf/task1/1-node/metadata.txt  (564 bytes)
+submission/wrf/task1/1-node/mpi-version.txt  (123 bytes)
+submission/wrf/task1/1-node/namelist.input  (3,698 bytes)
+submission/wrf/task1/1-node/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/1-node/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/1-node/run-case.sh  (1,490 bytes)
+submission/wrf/task1/1-node/runner.nix  (10,146 bytes)
+submission/wrf/task1/1-node/slurm-accounting.txt  (216 bytes)
+submission/wrf/task1/1-node/summary.json  (839 bytes)
+submission/wrf/task1/1-node/validation.txt  (216 bytes)
+submission/wrf/task1/1-node/wrf.time  (100 bytes)
+submission/wrf/task1/2-node/ranks-32/MU.png  (23,737 bytes)
+submission/wrf/task1/2-node/ranks-32/PH.png  (23,239 bytes)
+submission/wrf/task1/2-node/ranks-32/QVAPOR.png  (33,584 bytes)
+submission/wrf/task1/2-node/ranks-32/RAINC.png  (24,856 bytes)
+submission/wrf/task1/2-node/ranks-32/RAINNC.png  (23,851 bytes)
+submission/wrf/task1/2-node/ranks-32/T.png  (23,869 bytes)
+submission/wrf/task1/2-node/ranks-32/TSK.png  (25,383 bytes)
+submission/wrf/task1/2-node/ranks-32/TSLB.png  (29,208 bytes)
+submission/wrf/task1/2-node/ranks-32/U.png  (24,259 bytes)
+submission/wrf/task1/2-node/ranks-32/V.png  (25,145 bytes)
+submission/wrf/task1/2-node/ranks-32/W.png  (25,767 bytes)
+submission/wrf/task1/2-node/ranks-32/correctness.txt  (1,757 bytes)
+submission/wrf/task1/2-node/ranks-32/launch-command.txt  (176 bytes)
+submission/wrf/task1/2-node/ranks-32/mean-step-time.txt  (42 bytes)
+submission/wrf/task1/2-node/ranks-32/metadata.txt  (299 bytes)
+submission/wrf/task1/2-node/ranks-32/mpi-version.txt  (123 bytes)
+submission/wrf/task1/2-node/ranks-32/namelist.input  (3,698 bytes)
+submission/wrf/task1/2-node/ranks-32/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/2-node/ranks-32/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/2-node/ranks-32/slurm-165.out  (1,612 bytes)
+submission/wrf/task1/2-node/ranks-32/slurm-accounting.txt  (216 bytes)
+submission/wrf/task1/2-node/ranks-32/validation.txt  (226 bytes)
+submission/wrf/task1/2-node/ranks-32/wrf.time  (43 bytes)
+submission/wrf/task1/3-node/ranks-36/MU.png  (24,227 bytes)
+submission/wrf/task1/3-node/ranks-36/PH.png  (22,939 bytes)
+submission/wrf/task1/3-node/ranks-36/QVAPOR.png  (32,027 bytes)
+submission/wrf/task1/3-node/ranks-36/RAINC.png  (24,422 bytes)
+submission/wrf/task1/3-node/ranks-36/RAINNC.png  (23,873 bytes)
+submission/wrf/task1/3-node/ranks-36/T.png  (23,667 bytes)
+submission/wrf/task1/3-node/ranks-36/TSK.png  (25,291 bytes)
+submission/wrf/task1/3-node/ranks-36/TSLB.png  (29,364 bytes)
+submission/wrf/task1/3-node/ranks-36/U.png  (23,898 bytes)
+submission/wrf/task1/3-node/ranks-36/V.png  (25,201 bytes)
+submission/wrf/task1/3-node/ranks-36/W.png  (25,668 bytes)
+submission/wrf/task1/3-node/ranks-36/correctness.txt  (1,763 bytes)
+submission/wrf/task1/3-node/ranks-36/launch-command.txt  (176 bytes)
+submission/wrf/task1/3-node/ranks-36/mean-step-time.txt  (34 bytes)
+submission/wrf/task1/3-node/ranks-36/metadata.txt  (288 bytes)
+submission/wrf/task1/3-node/ranks-36/mpi-version.txt  (123 bytes)
+submission/wrf/task1/3-node/ranks-36/namelist.input  (3,698 bytes)
+submission/wrf/task1/3-node/ranks-36/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/3-node/ranks-36/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/3-node/ranks-36/run.sh  (0 bytes) [EMPTY]
+submission/wrf/task1/3-node/ranks-36/slurm-accounting.txt  (291 bytes)
+submission/wrf/task1/3-node/ranks-36/slurm-output.txt  (2,226 bytes)
+submission/wrf/task1/3-node/ranks-36/validation.txt  (128 bytes)
+submission/wrf/task1/3-node/ranks-36/wrf.time  (43 bytes)
+submission/wrf/task1/3-node/ranks-42/MU.png  (24,227 bytes)
+submission/wrf/task1/3-node/ranks-42/PH.png  (22,939 bytes)
+submission/wrf/task1/3-node/ranks-42/QVAPOR.png  (32,027 bytes)
+submission/wrf/task1/3-node/ranks-42/RAINC.png  (24,422 bytes)
+submission/wrf/task1/3-node/ranks-42/RAINNC.png  (23,873 bytes)
+submission/wrf/task1/3-node/ranks-42/T.png  (23,667 bytes)
+submission/wrf/task1/3-node/ranks-42/TSK.png  (25,291 bytes)
+submission/wrf/task1/3-node/ranks-42/TSLB.png  (29,364 bytes)
+submission/wrf/task1/3-node/ranks-42/U.png  (23,898 bytes)
+submission/wrf/task1/3-node/ranks-42/V.png  (25,201 bytes)
+submission/wrf/task1/3-node/ranks-42/W.png  (25,668 bytes)
+submission/wrf/task1/3-node/ranks-42/correctness.txt  (1,763 bytes)
+submission/wrf/task1/3-node/ranks-42/launch-command.txt  (176 bytes)
+submission/wrf/task1/3-node/ranks-42/mean-step-time.txt  (34 bytes)
+submission/wrf/task1/3-node/ranks-42/metadata.txt  (288 bytes)
+submission/wrf/task1/3-node/ranks-42/mpi-version.txt  (123 bytes)
+submission/wrf/task1/3-node/ranks-42/namelist.input  (3,698 bytes)
+submission/wrf/task1/3-node/ranks-42/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/3-node/ranks-42/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/3-node/ranks-42/run.sh  (818 bytes)
+submission/wrf/task1/3-node/ranks-42/slurm-accounting.txt  (291 bytes)
+submission/wrf/task1/3-node/ranks-42/slurm-output.txt  (2,320 bytes)
+submission/wrf/task1/3-node/ranks-42/validation.txt  (128 bytes)
+submission/wrf/task1/3-node/ranks-42/wrf.time  (43 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/CMakeCache.txt  (32,772 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/LICENSE.txt  (1,027 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/original-wrf.sha256  (132 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/toolchain.txt  (256 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/wrf.exe  (58,366,880 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/wrf.exe.sha256  (74 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/build/wrf_config.cmake  (1,768 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/namelist.input  (3,741 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/namelist.output  (82,217 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/rsl.error.0000  (57,688 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/rsl.out.0000  (55,948 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/run.sh  (902 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/slurm-accounting.txt  (169 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/slurm-output.txt  (2,101 bytes)
+submission/wrf/task1/3-node/ranks-42-optimised/walltime.txt  (8 bytes)
+submission/wrf/task1/3-node/ranks-48/MU.png  (24,227 bytes)
+submission/wrf/task1/3-node/ranks-48/PH.png  (22,939 bytes)
+submission/wrf/task1/3-node/ranks-48/QVAPOR.png  (32,027 bytes)
+submission/wrf/task1/3-node/ranks-48/RAINC.png  (24,422 bytes)
+submission/wrf/task1/3-node/ranks-48/RAINNC.png  (23,873 bytes)
+submission/wrf/task1/3-node/ranks-48/T.png  (23,667 bytes)
+submission/wrf/task1/3-node/ranks-48/TSK.png  (25,291 bytes)
+submission/wrf/task1/3-node/ranks-48/TSLB.png  (29,364 bytes)
+submission/wrf/task1/3-node/ranks-48/U.png  (23,898 bytes)
+submission/wrf/task1/3-node/ranks-48/V.png  (25,201 bytes)
+submission/wrf/task1/3-node/ranks-48/W.png  (25,668 bytes)
+submission/wrf/task1/3-node/ranks-48/correctness.txt  (1,759 bytes)
+submission/wrf/task1/3-node/ranks-48/launch-command.txt  (176 bytes)
+submission/wrf/task1/3-node/ranks-48/mean-step-time.txt  (42 bytes)
+submission/wrf/task1/3-node/ranks-48/metadata.txt  (304 bytes)
+submission/wrf/task1/3-node/ranks-48/mpi-version.txt  (123 bytes)
+submission/wrf/task1/3-node/ranks-48/namelist.input  (3,698 bytes)
+submission/wrf/task1/3-node/ranks-48/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/3-node/ranks-48/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/3-node/ranks-48/slurm-167.out  (2,614 bytes)
+submission/wrf/task1/3-node/ranks-48/slurm-accounting.txt  (216 bytes)
+submission/wrf/task1/3-node/ranks-48/validation.txt  (230 bytes)
+submission/wrf/task1/3-node/ranks-48/wrf.time  (43 bytes)
+submission/wrf/task1/3-node/ranks-54/MU.png  (24,227 bytes)
+submission/wrf/task1/3-node/ranks-54/PH.png  (22,939 bytes)
+submission/wrf/task1/3-node/ranks-54/QVAPOR.png  (32,027 bytes)
+submission/wrf/task1/3-node/ranks-54/RAINC.png  (24,422 bytes)
+submission/wrf/task1/3-node/ranks-54/RAINNC.png  (23,873 bytes)
+submission/wrf/task1/3-node/ranks-54/T.png  (23,667 bytes)
+submission/wrf/task1/3-node/ranks-54/TSK.png  (25,291 bytes)
+submission/wrf/task1/3-node/ranks-54/TSLB.png  (29,364 bytes)
+submission/wrf/task1/3-node/ranks-54/U.png  (23,898 bytes)
+submission/wrf/task1/3-node/ranks-54/V.png  (25,201 bytes)
+submission/wrf/task1/3-node/ranks-54/W.png  (25,668 bytes)
+submission/wrf/task1/3-node/ranks-54/correctness.txt  (1,763 bytes)
+submission/wrf/task1/3-node/ranks-54/launch-command.txt  (176 bytes)
+submission/wrf/task1/3-node/ranks-54/mean-step-time.txt  (34 bytes)
+submission/wrf/task1/3-node/ranks-54/metadata.txt  (304 bytes)
+submission/wrf/task1/3-node/ranks-54/mpi-version.txt  (123 bytes)
+submission/wrf/task1/3-node/ranks-54/namelist.input  (3,698 bytes)
+submission/wrf/task1/3-node/ranks-54/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/3-node/ranks-54/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/3-node/ranks-54/run.sh  (848 bytes)
+submission/wrf/task1/3-node/ranks-54/slurm-accounting.txt  (291 bytes)
+submission/wrf/task1/3-node/ranks-54/slurm-output.txt  (2,908 bytes)
+submission/wrf/task1/3-node/ranks-54/validation.txt  (128 bytes)
+submission/wrf/task1/3-node/ranks-54/wrf.time  (43 bytes)
+submission/wrf/task1/3-node/ranks-96/MU.png  (22,862 bytes)
+submission/wrf/task1/3-node/ranks-96/PH.png  (24,848 bytes)
+submission/wrf/task1/3-node/ranks-96/QVAPOR.png  (32,688 bytes)
+submission/wrf/task1/3-node/ranks-96/RAINC.png  (24,538 bytes)
+submission/wrf/task1/3-node/ranks-96/RAINNC.png  (24,458 bytes)
+submission/wrf/task1/3-node/ranks-96/T.png  (23,867 bytes)
+submission/wrf/task1/3-node/ranks-96/TSK.png  (24,836 bytes)
+submission/wrf/task1/3-node/ranks-96/TSLB.png  (26,869 bytes)
+submission/wrf/task1/3-node/ranks-96/U.png  (23,717 bytes)
+submission/wrf/task1/3-node/ranks-96/V.png  (25,341 bytes)
+submission/wrf/task1/3-node/ranks-96/W.png  (25,702 bytes)
+submission/wrf/task1/3-node/ranks-96/correctness.txt  (1,763 bytes)
+submission/wrf/task1/3-node/ranks-96/launch-command.txt  (176 bytes)
+submission/wrf/task1/3-node/ranks-96/mean-step-time.txt  (42 bytes)
+submission/wrf/task1/3-node/ranks-96/metadata.txt  (346 bytes)
+submission/wrf/task1/3-node/ranks-96/mpi-version.txt  (123 bytes)
+submission/wrf/task1/3-node/ranks-96/namelist.input  (3,698 bytes)
+submission/wrf/task1/3-node/ranks-96/rsl.error.0000  (57,649 bytes)
+submission/wrf/task1/3-node/ranks-96/rsl.out.0000  (55,909 bytes)
+submission/wrf/task1/3-node/ranks-96/run.sh  (786 bytes)
+submission/wrf/task1/3-node/ranks-96/slurm-accounting.txt  (216 bytes)
+submission/wrf/task1/3-node/ranks-96/slurm-output.txt  (4,965 bytes)
+submission/wrf/task1/3-node/ranks-96/validation.txt  (238 bytes)
+submission/wrf/task1/3-node/ranks-96/wrf.time  (42 bytes)
+submission/wrf/task1/plot-scaling.py  (1,227 bytes)
+submission/wrf/task1/visualisation/convert.py  (1,993 bytes)
+submission/wrf/task1/visualisation/visualise.py  (2,801 bytes)
+submission/wrf/task1/visualisation/weather-animation.mp4  (219,585 bytes)
+submission/wrf/task1/wrf-node-scaling-results.md  (2,297 bytes)
+submission/wrf/task1/wrf-speedup.png  (180,208 bytes)
+submission/wrf/task2/benchmark_result.json  (1,508 bytes)
+submission/wrf/task2/build/original-wrf.sha256  (128 bytes)
+submission/wrf/task2/build/wrf.exe  (58,366,880 bytes)
+submission/wrf/task2/build/wrf.exe.sha256  (74 bytes)
+submission/wrf/task2/check_d01.nc  (40,973,035 bytes)
+submission/wrf/task2/job/sacct-warmups.txt  (247 bytes)
+submission/wrf/task2/job/sacct.txt  (158 bytes)
+submission/wrf/task2/job/wrf-full.slurm  (827 bytes)
+submission/wrf/task2/job/wrf-kzn-full-206.out  (1,475 bytes)
+submission/wrf/task2/job/wrf-kzn-warmup-202.out  (392 bytes)
+submission/wrf/task2/job/wrf-kzn-warmup-203.out  (2,223 bytes)
+submission/wrf/task2/job/wrf-warmup.slurm  (969 bytes)
+submission/wrf/task2/namelist.input  (3,387 bytes)
+submission/wrf/task2/namelist.output  (86,991 bytes)
+submission/wrf/task2/rsl.error.0000  (167,923 bytes)
+submission/wrf/task2/rsl.out.0000  (166,707 bytes)
+submission/wrf/task2/run_info.txt  (426 bytes)
+submission/wrf/task2/slurm-accounting.txt  (171 bytes)
+submission/wrf/task2/visualisation/conversion-command.txt  (142 bytes)
+submission/wrf/task2/visualisation/rainfall.png  (386,622 bytes)
+submission/wrf/task2/visualisation/rainfall.pvsm  (379,232 bytes)
+submission/wrf/task2/visualisation/rainfall.py  (2,721 bytes)
+submission/wrf/task2/visualisation/rainfall_animation.mp4  (103,939 bytes)
+submission/wrf/task2/visualisation/render_anim.py  (805 bytes)
+submission/wrf/task2/visualisation/render_rain_anim.py  (802 bytes)
+submission/wrf/task2/visualisation/storm.png  (409,617 bytes)
+submission/wrf/task2/visualisation/storm.pvsm  (1,053,323 bytes)
+submission/wrf/task2/visualisation/storm.py  (4,200 bytes)
+submission/wrf/task2/visualisation/storm_animation.mp4  (287,153 bytes)
+submission/wrf/task2/visualisation/visualisation-notes.txt  (502 bytes)
+submission/wrf/task2/walltime.txt  (7 bytes)
+submission/wrf/task2/warmup/benchmark_result.json  (1,517 bytes)
+submission/wrf/task2/warmup/rsl.error.0000  (24,484 bytes)
+submission/wrf/task2/warmup/rsl.out.0000  (24,185 bytes)
+submission/wrf/task2/warmup/run_info.txt  (427 bytes)
+submission/wrf/task2/warmup/slurm-accounting.txt  (160 bytes)
+submission/wrf/task2/warmup/walltime.txt  (6 bytes)
+submission/wrf/task2/warmup/warmup-notes.md  (381 bytes)
+submission/wrf/task2/warmup/wrf-kzn-warmup-203.out  (2,223 bytes)
+submission/wrf/task2/wrf-full.slurm  (827 bytes)
+submission/wrf/task2/wrf-kzn-full-206.out  (1,475 bytes)
+submission/wrf/task2/wrf-optimised/README.md  (2,359 bytes)
+submission/wrf/task2/wrf-optimised/build/original-wrf.sha256  (128 bytes)
+submission/wrf/task2/wrf-optimised/build/wrf.exe  (58,366,880 bytes)
+submission/wrf/task2/wrf-optimised/build/wrf.exe.sha256  (74 bytes)
+submission/wrf/task2/wrf-optimised/full/benchmark_result.json  (1,506 bytes)
+submission/wrf/task2/wrf-optimised/full/check_d01.nc  (40,973,035 bytes)
+submission/wrf/task2/wrf-optimised/full/namelist.input  (3,385 bytes)
+submission/wrf/task2/wrf-optimised/full/namelist.output  (86,991 bytes)
+submission/wrf/task2/wrf-optimised/full/rsl.error.0000  (168,082 bytes)
+submission/wrf/task2/wrf-optimised/full/rsl.out.0000  (166,866 bytes)
+submission/wrf/task2/wrf-optimised/full/run_info.txt  (428 bytes)
+submission/wrf/task2/wrf-optimised/full/walltime.txt  (7 bytes)
+submission/wrf/task2/wrf-optimised/full/wrf_launch.log  (2,352 bytes)
+submission/wrf/task2/wrf-optimised/job/sacct-full.txt  (156 bytes)
+submission/wrf/task2/wrf-optimised/job/wrf-opt-v2-419.out  (1,598 bytes)
+submission/wrf/task2/wrf-optimised/job/wrf-optimised-v2.slurm  (2,214 bytes)
+submission/wrf/task2/wrf-optimised/warmup/benchmark_result.json  (1,518 bytes)
+submission/wrf/task2/wrf-optimised/warmup/namelist.input  (3,385 bytes)
+submission/wrf/task2/wrf-optimised/warmup/namelist.output  (86,991 bytes)
+submission/wrf/task2/wrf-optimised/warmup/rsl.error.0000  (24,643 bytes)
+submission/wrf/task2/wrf-optimised/warmup/rsl.out.0000  (24,344 bytes)
+submission/wrf/task2/wrf-optimised/warmup/run_info.txt  (431 bytes)
+submission/wrf/task2/wrf-optimised/warmup/slurm-accounting.txt  (156 bytes)
+submission/wrf/task2/wrf-optimised/warmup/walltime.txt  (6 bytes)
+submission/wrf/task2/wrf-optimised/warmup/wrf-opt-v2-418.out  (1,715 bytes)
+submission/wrf/task2/wrf-optimised/warmup/wrf_launch.log  (2,352 bytes)
+submission/wrf/task2/wrf_launch.log  (2,352 bytes)
+submission/wrf/wrf-kzn-warmup-313.out  (604 bytes)
+
+=== README FILES ===
+
+--- submission/ecsim/README.md ---
+# ECsim-X benchmark submission
+
+## Software versions and build options
+
+- ECsim-X: CPU commit `8e9f629ce920357d3223244b5f647a7720f9d7b3`
+- Open MPI: 5.0.11
+- GCC: 16.2.0
+- CMake: 4.5.0
+- HDF5: 1.14.6
+- H5hut: 2.0.0rc7
+- PETSc: 3.25.5
+- OpenBLAS: 0.3.33
+
+**Main configuration flags**
+
+- ECsim-X Release build: `-DIPIC_PETSC_SOLVER=ON`, `-DIPIC_H5HUT_OUTPUT=ON`.
+- ECsim-X C/C++ defines: `-D__WITH_PETSC__`, `-DUSEH5HUT`, `-DPARALLEL_IO`.
+- HDF5 and H5hut: `-DHDF5_ENABLE_PARALLEL=TRUE` and `--enable-parallel`, respectively.
+- PETSc: `--with-mpi=1`, `--with-blaslapack=1`, `--with-scalar-type=real`,
+  `--with-precision=double`, `--with-debugging=0`.
+- OpenBLAS: `-DDYNAMIC_ARCH=TRUE`, `-DUSE_OPENMP=TRUE`, `-DINTERFACE64=FALSE` (LP64).
+
+## Source changes
+
+# ECsim-X CPU compatibility patches
+
+CPU commit 8e9f629ce920357d3223244b5f647a7720f9d7b3, unchanged challenge inputs:
+
+1. `0001-vdf-only-required-for-mix.patch`: `Collective.cpp` reads VDF
+   unconditionally, aborting with `Key not found = VDF` on the shipped cases.
+   Only `PartInit = Mix` consumes VDF. Missing VDF still errors for Mix;
+   unused values are initialized to zero otherwise.
+2. `0002-petsc-read-only-input-vector.patch`: PETSc 3.25.5 read-locks the
+   `MyMatMult` input even with debugging disabled. `VecGetArray(x)` fails
+   and the unchecked borrow leads to a segfault. `MaxwellImage` only passes
+   the input to `solver2phys`, which copies its values without modifying it.
+   Use a read-only borrow for `x`; no numerical change.
+
+Organiser ruling: TODO. Practice results are not submission-qualified.
+`ecsim-x-unpatched` omits both patches and reproduces the first failure.
+
+
+## Timing method
+
+Wall-clock seconds measured by the ECsim-X runner around the MPI launch,
+including initialization, simulation, writes and teardown. Speedup is the
+one-rank runtime divided by the parallel runtime. Efficiency is speedup
+divided by the rank count, multiplied by 100.
+
+## Case 1 — two_stream
+
+<!-- case-1-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 (1×1×1) | 0.440731 | 593.591 | 10.075 | 42.2494 | 171.146 | 818.565 |
+| 4 (4×1×1) | 0.0821105 | 126.935 | 4.43243 | 12.4029 | 2707.65 | 2882.74 |
+
+<!-- case-1-phase-timings:end -->
+
+Selected output: job 115, one rank. Job 116 timed out and is excluded from
+the table. A CPU binding probe showed overlapping core masks. The four-rank
+retry, job 120, used `--threads-per-core=1` and explicit core binding.
+It finished, but the one-rank run remained faster.
+
+The phase timings show where the four-rank run lost time. Moments gathering fell from 593.591 s to 126.935 s, and field calculation also got faster. However, the writing phase rose from 171.146 s to 2,707.650 s and accounted for about 94% of the four-rank run's reported total. This explains why the one-rank run finished sooner. The logs do not isolate what caused the writing phase to take longer.
+
+| ranks | XLEN | YLEN | ZLEN | runtime s | speedup | efficiency % |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 820.229 | 1.000 | 100.00 |
+| 4 | 4 | 1 | 1 | 2883.808 | 0.284 | 7.11 |
+
+## Case 2 — DoubleGEM
+
+<!-- case-2-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 (1×1×1) | 2.60684 | 5882.75 | 293.434 | 429.274 | 1295 | 7911.99 |
+| 8 (8×1×1) | 0.556428 | 695.525 | 54.5632 | 68.5604 | 552.966 | 1376.09 |
+| 8 (4×2×1) | 0.320679 | 660.833 | 53.0565 | 66.0358 | 456.76 | 1300.78 |
+| 32 (8×4×1) | 0.232092 | 181.886 | 24.3907 | 24.3225 | 54.3121 | 289.158 |
+
+<!-- case-2-phase-timings:end -->
+
+Selected output: job 124, 32 ranks across compute1 and compute2, 16 ranks
+per node, with an 8 × 4 × 1 layout. At eight ranks, the 4 × 2 × 1 layout
+reduced wall time by 5.53% compared with 8 × 1 × 1. The final trial changed
+both rank count and node placement. The one-rank baseline overlapped
+with the eight-rank trials, so shared-storage contention may affect
+their timing comparison.
+
+| ranks | XLEN | YLEN | ZLEN | runtime s | speedup | efficiency % |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 7913.034 | 1.000 | 100.00 |
+| 8 | 8 | 1 | 1 | 1377.866 | 5.743 | 71.79 |
+| 8 | 4 | 2 | 1 | 1301.707 | 6.079 | 75.99 |
+| 32 | 8 | 4 | 1 | 290.413 | 27.247 | 85.15 |
+
+## Case 3 — CFI
+
+<!-- case-3-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 (8×4×1) | 0.416298 | 1805.08 | 38.5988 | 313.664 | 527.014 | 2695.79 |
+
+<!-- case-3-phase-timings:end -->
+
+Selected output: Slurm job 127 ran 32 MPI ranks across `compute1` and
+`compute2`, with 16 ranks per node and one rank per physical core.
+The run reached cycle 600 and exited with `0:0`. Runtime is the wall time
+recorded around the MPI launch. Speedup and efficiency require a completed
+one-rank reference time.
+
+| MPI Processes (Ranks) | XLEN | YLEN | ZLEN | Runtime (seconds) | Speedup | Parallel Efficiency (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 32 | 8 | 4 | 1 | 2697.080 | N/A | N/A |
+
+Input and final run outputs: `case-3/`. Run log: `logs/cfi-job-127.log`.
+
+## Run and log index
+
+| Slurm job | Case | MPI ranks | Layout (XLEN × YLEN × ZLEN) | Nodes | Run and application log |
+|---:|---|---:|---|---:|---|
+| **115** | `two_stream` | 1 | `1 × 1 × 1` | 1 | **Selected final run.** [Application log](logs/two-stream-1r-01/run.log) |
+| 116 | `two_stream` | 4 | `4 × 1 × 1` | 1 | First four-rank attempt. Timed out. [Application log](logs/two-stream-4r-1n-01/run.log) |
+| 120 | `two_stream` | 4 | `4 × 1 × 1` | 1 | Completed retry with corrected CPU binding. [Application log](logs/two-stream-4r-1n-02/run.log) |
+| 121 | DoubleGEM | 1 | `1 × 1 × 1` | 1 | One-rank baseline. [Application log](logs/doublegem-1r-01/run.log) |
+| 122 | DoubleGEM | 8 | `8 × 1 × 1` | 1 | Eight-rank strip layout. [Application log](logs/doublegem-8r-1n-20261208-012155/run.log) |
+| 123 | DoubleGEM | 8 | `4 × 2 × 1` | 1 | Eight-rank square layout. [Application log](logs/doublegem-8r-4x2x1-20261208-020050/run.log) |
+| **124** | DoubleGEM | 32 | `8 × 4 × 1` | 2 | **Selected final run.** [Application log](logs/doublegem-32r-2n-20261208-030825/run.log) |
+| **127** | CFI | 32 | `8 × 4 × 1` | 2 | **Selected final run.** [Application log](logs/cfi-job-127.log) |
+
+The application logs contain simulation progress and phase timings for completed runs. The `slurm-<job ID>.out` files contain batch output for the corresponding jobs. [Slurm accounting](logs/slurm-accounting.txt) records job states, exit codes and elapsed times for the staged `two_stream` and DoubleGEM attempts.
+
+The selected simulation outputs are in `case-1-two_stream/`, `case-2-DoubleGEM/` and `case-3/`.
+
+## Memory usage
+
+| Case | Slurm job | MPI ranks | Average resident memory per rank (MB) | Summed resident memory (MB) |
+|---|---:|---:|---:|---:|
+| `two_stream` | 115 | 1 | 288.2 | 288.2 |
+| DoubleGEM | 124 | 32 | 175.8 | 5,625.6 |
+| CFI | 127 | 32 | 525.1 | 16,803.2 |
+
+Summed resident memory is ECsim-X's reported average resident memory (RES)
+multiplied by the MPI rank count. It is a snapshot and may count shared pages
+more than once. Peak memory for the whole job was not measured.
+
+
+--- submission/ecsim/ecsim-handin/README.md ---
+##Summary on running ECsim
+ECsim is a open source plasma simulation benchmark, it had similarities to ASCOT5 which we ran in selection round and WRF, first step was identifying the bounds, we noticed that it utilized a 3D grid and broke that down into
+many smaller subdomians where each rank is a subdomian, because of this we made an educated guess that the benchmark must be latency bound as too many MPI messages can leave the compute waiting and it is also memory-bandwidth bound because it needs to write many times to memory.
+
+##Versions of our files
+- ECsim-X: CPU branch, commit `8e9f629ce920357d3223244b5f647a7720f9d7b3`
+- Open MPI: 5.0.11
+- GCC: 16.2.0
+- CMake: 4.5.0
+- HDF5: 1.14.6 (parallel build)
+- H5hut: 2.0.0rc7
+- PETSc: 3.25.5
+- OpenBLAS: 0.3.33 (used by PETSc for BLAS/LAPACK)
+
+These are the versions pinned to our nix packages.
+
+| Component | Configuration used |
+|---|---|
+| ECsim-X | CMake `Release` build with `-DIPIC_PETSC_SOLVER=ON` and `-DIPIC_H5HUT_OUTPUT=ON`. The build set `PETSC_DIR` and `H5HUT_HOME` to the pinned Nix dependency paths. |
+| ECsim-X compiler flags | Both `CFLAGS` and `CXXFLAGS` included `-D__WITH_PETSC__ -DUSEH5HUT -DPARALLEL_IO`. `CXXFLAGS` also included the PETSc, H5hut and bundled `H5hut-io` header paths. |
+| HDF5 | `-DHDF5_ENABLE_PARALLEL=TRUE`, `-DBUILD_SHARED_LIBS=TRUE`, `-DHDF5_ENABLE_THREADSAFE=FALSE`. |
+| H5hut | `--enable-parallel --enable-large-indices --enable-shared`, built with Open MPI's `mpicc` and `mpicxx`. |
+| PETSc | `--with-mpi=1 --with-debugging=0 --with-scalar-type=real --with-precision=double --with-blaslapack=1`. Built with Open MPI's compiler wrappers and OpenBLAS for BLAS/LAPACK. |
+| OpenBLAS | `-DDYNAMIC_ARCH=TRUE`, `-DUSE_OPENMP=TRUE`, `-DINTERFACE64=FALSE` (LP64), `-DBUILD_SHARED_LIBS=TRUE`, `-DNO_AVX512=TRUE`. |
+| Open MPI | `--enable-mpi-fortran`, with PMIx 5.0.11 and PRRTE 3.0.14. Built with `--without-cuda` and `--without-rocm` for the CPU stack. |
+
+
+#CASE-1
+
+The input file for case 1 is called two-stream.inp, it has a (128x1x1) grid size, our first run we did a one rank run on the compute node, our second run we tried the suggested 4 rank run, however we ran into a problem where it exceed our slurm one hour time, upon checking we saw slurm had assigned 4 ranks to two cores, because there were two hardware threads exposed per core, to fix all we did was --thread-per-core=1 and it ran in a much shorter time however it was still considerably slower than with one rank, attributed to writing taking up 94% of run time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 (1 × 1 × 1) | 0.440731 | 593.591 | 10.075 | 42.2494 | 171.146 | 818.565 |
+| 4 (4 × 1 × 1) | 0.0821105 | 126.935 | 4.43243 | 12.4029 | 2707.65 | 2882.74 |
+
+#CASE-2
+
+The input file for case 2 is called DoubleGEM.inp, it has a larger grid size than case 1 (256x128x1). Running with one rank took the longest time, changing it we ran with 8 ranks with a (8x1x1) rank layout and this gave a better score, we wanted to experiment to get a better score and did a more "cube-shaped" layout with (4x2x1), this gave us a little over a minute improvement in time elapsed. Finally we ran with all 32 ranks because 32 divides the grid size evenly, but we couldnt make sure of our headnode with the full 48 as it does not divide evenly, so we did a run over compute1 and compute2 and came to our best run for DoubleGEM.
+
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 (1 × 1 × 1) | 2.60684 | 5882.75 | 293.434 | 429.274 | 1295 | 7911.99 |
+| 8 (8 × 1 × 1) | 0.556428 | 695.525 | 54.5632 | 68.5604 | 552.966 | 1376.09 |
+| 8 (4 × 2 × 1) | 0.320679 | 660.833 | 53.0565 | 66.0358 | 456.76 | 1300.78 |
+| 32 (8 × 4 × 1) | 0.232092 | 181.886 | 24.3907 | 24.3225 | 54.3121 | 289.158 |
+
+#CASE-3
+
+The input file for case 3 is called CFI.inp, it had the second largest gride size (128x128x1) however it had far more particles than DoubleGEM, so it was the heaviest workload. For this run we did 32 ranks because that again splits the grid size evenly, with 16 ranks on the 16 core compute1 and 16 ranks on the 16 core compute2.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| 32 (8 × 4 × 1) | 0.416298 | 1805.08 | 38.5988 | 313.664 | 527.014 | 2695.79 |
+
+### Total memory usage
+
+| Case | Final job | MPI ranks | Average resident memory per rank (MB) | Total resident memory across ranks (MB) |
+|---|---:|---:|---:|---:|
+| two_stream | 115 | 1 | 288.2 | 288.2 |
+| DoubleGEM | 124 | 32 | 175.8 | 5,625.6 |
+| CFI | 127 | 32 | 525.1 | 16,803.2 |
+
+
+--- submission/ecsim-final/README.md ---
+# ECsim-X benchmark submission
+
+## Software versions and build options
+
+- ECsim-X: CPU commit `8e9f629ce920357d3223244b5f647a7720f9d7b3`
+- Open MPI: 5.0.11
+- GCC: 16.2.0
+- CMake: 4.5.0
+- HDF5: 1.14.6
+- H5hut: 2.0.0rc7
+- PETSc: 3.25.5
+- OpenBLAS: 0.3.33
+
+**Main configuration flags**
+
+- ECsim-X Release build: `-DIPIC_PETSC_SOLVER=ON`, `-DIPIC_H5HUT_OUTPUT=ON`.
+- ECsim-X C/C++ defines: `-D__WITH_PETSC__`, `-DUSEH5HUT`, `-DPARALLEL_IO`.
+- HDF5 and H5hut: `-DHDF5_ENABLE_PARALLEL=TRUE` and `--enable-parallel`, respectively.
+- PETSc: `--with-mpi=1`, `--with-blaslapack=1`, `--with-scalar-type=real`,
+  `--with-precision=double`, `--with-debugging=0`.
+- OpenBLAS: `-DDYNAMIC_ARCH=TRUE`, `-DUSE_OPENMP=TRUE`, `-DINTERFACE64=FALSE` (LP64).
+
+## Source changes
+
+# ECsim-X CPU compatibility patches
+
+CPU commit 8e9f629ce920357d3223244b5f647a7720f9d7b3, unchanged challenge inputs:
+
+1. `0001-vdf-only-required-for-mix.patch`: `Collective.cpp` reads VDF
+   unconditionally, aborting with `Key not found = VDF` on the shipped cases.
+   Only `PartInit = Mix` consumes VDF. Missing VDF still errors for Mix;
+   unused values are initialized to zero otherwise.
+2. `0002-petsc-read-only-input-vector.patch`: PETSc 3.25.5 read-locks the
+   `MyMatMult` input even with debugging disabled. `VecGetArray(x)` fails
+   and the unchecked borrow leads to a segfault. `MaxwellImage` only passes
+   the input to `solver2phys`, which copies its values without modifying it.
+   Use a read-only borrow for `x`; no numerical change.
+
+Organiser ruling: TODO. Practice results are not submission-qualified.
+`ecsim-x-unpatched` omits both patches and reproduces the first failure.
+
+
+## Timing method
+
+Wall-clock seconds measured by the ECsim-X runner around the MPI launch,
+including initialization, simulation, writes and teardown. Speedup is the
+one-rank runtime divided by the parallel runtime. Efficiency is speedup
+divided by the rank count, multiplied by 100.
+
+## Case 1 — two_stream
+
+<!-- case-1-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 (1×1×1) | 0.440731 | 593.591 | 10.075 | 42.2494 | 171.146 | 818.565 |
+| 4 (4×1×1) | 0.0821105 | 126.935 | 4.43243 | 12.4029 | 2707.65 | 2882.74 |
+
+<!-- case-1-phase-timings:end -->
+
+Selected output: job 115, one rank. Job 116 timed out and is excluded from
+the table. A CPU binding probe showed overlapping core masks. The four-rank
+retry, job 120, used `--threads-per-core=1` and explicit core binding.
+It finished, but the one-rank run remained faster.
+
+The phase timings show where the four-rank run lost time. Moments gathering fell from 593.591 s to 126.935 s, and field calculation also got faster. However, the writing phase rose from 171.146 s to 2,707.650 s and accounted for about 94% of the four-rank run's reported total. This explains why the one-rank run finished sooner. The logs do not isolate what caused the writing phase to take longer.
+
+| ranks | XLEN | YLEN | ZLEN | runtime s | speedup | efficiency % |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 820.229 | 1.000 | 100.00 |
+| 4 | 4 | 1 | 1 | 2883.808 | 0.284 | 7.11 |
+
+## Case 2 — DoubleGEM
+
+<!-- case-2-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 (1×1×1) | 2.60684 | 5882.75 | 293.434 | 429.274 | 1295 | 7911.99 |
+| 8 (8×1×1) | 0.556428 | 695.525 | 54.5632 | 68.5604 | 552.966 | 1376.09 |
+| 8 (4×2×1) | 0.320679 | 660.833 | 53.0565 | 66.0358 | 456.76 | 1300.78 |
+| 32 (8×4×1) | 0.232092 | 181.886 | 24.3907 | 24.3225 | 54.3121 | 289.158 |
+
+<!-- case-2-phase-timings:end -->
+
+Selected output: job 124, 32 ranks across compute1 and compute2, 16 ranks
+per node, with an 8 × 4 × 1 layout. At eight ranks, the 4 × 2 × 1 layout
+reduced wall time by 5.53% compared with 8 × 1 × 1. The final trial changed
+both rank count and node placement. The one-rank baseline overlapped
+with the eight-rank trials, so shared-storage contention may affect
+their timing comparison.
+
+| ranks | XLEN | YLEN | ZLEN | runtime s | speedup | efficiency % |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1 | 1 | 1 | 7913.034 | 1.000 | 100.00 |
+| 8 | 8 | 1 | 1 | 1377.866 | 5.743 | 71.79 |
+| 8 | 4 | 2 | 1 | 1301.707 | 6.079 | 75.99 |
+| 32 | 8 | 4 | 1 | 290.413 | 27.247 | 85.15 |
+
+## Case 3 — CFI
+
+<!-- case-3-phase-timings:start -->
+
+### Phase timings
+
+Times are from the ECsim-X phase summary. The scaling table uses launch wall time.
+
+| MPI Processes (layout) | Initialization (s) | Moments Gathering (s) | Field Calculation (s) | Particle Mover (s) | Writing (s) | Total Runtime (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 32 (8×4×1) | 0.416298 | 1805.08 | 38.5988 | 313.664 | 527.014 | 2695.79 |
+
+<!-- case-3-phase-timings:end -->
+
+Selected output: Slurm job 127 ran 32 MPI ranks across `compute1` and
+`compute2`, with 16 ranks per node and one rank per physical core.
+The run reached cycle 600 and exited with `0:0`. Runtime is the wall time
+recorded around the MPI launch. Speedup and efficiency require a completed
+one-rank reference time.
+
+| MPI Processes (Ranks) | XLEN | YLEN | ZLEN | Runtime (seconds) | Speedup | Parallel Efficiency (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 32 | 8 | 4 | 1 | 2697.080 | N/A | N/A |
+
+
+## Memory usage
+
+| Case | Slurm job | MPI ranks | Average resident memory per rank (MB) | Summed resident memory (MB) |
+|---|---:|---:|---:|---:|
+| `two_stream` | 115 | 1 | 288.2 | 288.2 |
+| DoubleGEM | 124 | 32 | 175.8 | 5,625.6 |
+| CFI | 127 | 32 | 525.1 | 16,803.2 |
+
+Summed resident memory is ECsim-X's reported average resident memory (RES)
+multiplied by the MPI rank count. It is a snapshot and may count shared pages
+more than once. Peak memory for the whole job was not measured.
+
+## Final run logs
+
+| Case | Slurm job | Application log |
+|---|---:|---|
+| 1. two_stream | 115 | [case-1-two_stream.txt](case-1-two_stream.txt) |
+| 2. DoubleGEM | 124 | [case-2-DoubleGEM.txt](case-2-DoubleGEM.txt) |
+| 3. CFI | 127 | [case-3-CFI.txt](case-3-CFI.txt) |
+
+
+--- submission/exahype/README.md ---
+## Toolchain (ExaHyPE 2 / ExaGryPE, Benchmarks 1 and 2)
+
+We are using NixOS for our distribution so all our packages come from the Nix store, slurm cluster with nodes compute 1 and compute 2.
+
+Compiler - gcc 16.2.0
+MPI - Open MPI 5.0.11
+Python - 3.14.10
+numpy - 2.5.4
+VTK - 9.5.2
+Paraview - 6.0.1
+ffmpeg - 9.0.2
+Slurm - 26.05.6
+CMake - 4.5.0
+GNU Make - 4.4.1
+Nix - 2.35.6y
+
+##Build
+
+Flags: \`-O2 -std=c++20 -fopenmp\`, with MPI and OpenMP enabled and GPU offloading disabled.
+Benchmark 2 was generated with \`ccz4.py -s gauge -impl fd4-rk1-dsl-enclave\` (-et 3.0 for the visualisation run).
+We fixed the ExaGRyPE build ourselves and did not use the supplied patch.
+
+##Benchmark 1
+
+This benchmark was quite simple to run as it was only one node, so it was one slurm job per thread count and we ran a loop over all 4 of (1,2,4,8,16) on compute1.
+
+sbatch --wait --partition=main --nodes=1 --nodelist=compute1 \\
+      --ntasks=1 --cpus-per-task=<threads> --exclusive --time=00:30:00 \\
+      --wrap="srun --ntasks=1 --cpus-per-task=<threads> --cpu-bind=cores \\
+        python3 tests/exahype2/acoustic.py run --work <work dir> --bench 1 \\
+        --threads <threads> --out <output dir>"
+
+--cpus-per-task sets the cores reserved for the job and --cpu-bind=cores pins the process
+to them. The wrapper script runs the Acoustic.Release executable with the threade count.
+
+##Benchmark 2
+
+This benchmark was challenging because there was a bug placed, the python generator handed the parser an entire module when it was expecting a function. This happened while we were generating a GPU kernel, the CPU compiler also had a GPU memory copy that refferred to a variable that wasnt available in the CPU build because this was meant to build with a GPU but our cluster has none so everytime it ran that bit of GPU code it failed, and one template had an #endif without an opening #if.
+
+Once we fixed those issues, we ran on two nodes (compute1, compute2), 32 cores in total. Each configuration is a seperate job:
+
+ #SBATCH --partition=main
+    #SBATCH --nodes=2
+    #SBATCH --nodelist=compute1,compute2
+    #SBATCH --ntasks=<ranks>
+    #SBATCH --ntasks-per-node=<ranks per node>
+    #SBATCH --cpus-per-task=<threads per rank>
+    #SBATCH --exclusive
+    #SBATCH --time=01:00:00
+
+    export OMP_NUM_THREADS=\$SLURM_CPUS_PER_TASK
+    export OMP_PROC_BIND=close
+    export OMP_PLACES=cores
+    srun --mpi=pmix --cpu-bind=cores ./peano4_benchmark2
+
+The configurations (ranks / ranks per node / threads per rank): 2/1/16, 4/2/8, 8/4/4, 16/8/2, 32/16/1.
+
+##Measurement method
+
+We obtained our runtime using slurm elapsed time of the job and RAM per node is the steps MaxRSS multiplied by ranks per node.
+
+#Location of needed files
+
+The acoustic inode mp4, benchmark1 best run, benchmark1s scaling and the scaling plot are all under benchmark1
+The gauge wave mp4, benchmark2 best run, benchmark2s scaling and benchmark2 bonus scaling plots are all in benchark2
+
+
+--- submission/hpcg/gnu/README.md ---
+# HPCG, open-source build
+
+## Versions
+- HPCG: 3.1
+- Compiler: GCC 16.2.0
+- MPI: Open MPI 5.0.11
+- Maths library: none (reference HPCG uses its own kernels, no BLAS)
+
+## Binary
+Built by our team with Nix from uwc-packages, package hpcg-scc,
+commit ad3d8d85646885cd0acc3cb81f008fd0de3ff51e.
+Store path: /nix/store/0gvxx2lxnpja3khdgp08n4qmkz5xxc63-hpcg-3.1
+
+## Files
+build-recipe (build script), hpcg.dat (input),
+HPCG-Benchmark_3.1_*.txt (output), xhpcg (executable)
+
+## Result
+- Slurm job: 100
+- Status: VALID
+- Rating: 32.9677 GFLOP/s
+- Total time: 1926.19 s
+
+## Commands
+```bash
+cd ~/uwc-packages
+export UWC_NIX_REPO=$HOME/uwc-packages UWC_NIX_WORK=$HOME/uwc-nix-work
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export PATH=$HOME/gcroots/scc-results/bin:$PATH
+export HPCG=/nix/store/0gvxx2lxnpja3khdgp08n4qmkz5xxc63-hpcg-3.1
+export MPI=/nix/store/ffa7gycfcnpsbzywm2kxnq15kqhgdyrr-openmpi-5.0.11
+sbatch --nodes=3 --ntasks=48 --ntasks-per-node=16 --cpus-per-task=1 \
+  --mem=57344M --hint=nomultithread --time=01:15:00 --no-requeue --export=ALL \
+  --chdir="$UWC_NIX_WORK" \
+  $UWC_NIX_REPO/tests/hpcg/hpcg.slurm --case score --variant gnu \
+  --binary "$HPCG/bin/xhpcg" --mpirun "$MPI/bin/mpirun" \
+  --recipe ~/uwc-nix-work/provenance/hpcg-scc-gnu.txt \
+  --dimensions 128 128 128 \
+  --output ~/uwc-nix-work/results/hpcg-score-gnu-2
+```
+
+
+--- submission/hpcg/intel/README.md ---
+# HPCG, vendor build (Intel)
+
+## Versions
+- HPCG: 3.1 (Intel Optimized HPCG)
+- Compiler: not built by us (Intel prebuilt binary)
+- MPI: Intel MPI 2021.18.0.749
+- Maths library: Intel oneMKL 2026.1.0.237
+
+## Binary
+Intel prebuilt xhpcg_avx512 from the oneMKL installer
+(share/mkl/benchmarks/hpcg/hpcg_cpu/bin). Installer source and version: origin.json.
+Wrapped with Nix (uwc-packages package hpcg-mkl-prebuilt,
+commit ad3d8d85646885cd0acc3cb81f008fd0de3ff51e); library paths patched with patchelf.
+
+## Files
+build-recipe (build recipe), hpcg.dat (input),
+n128-*_V3.1_*.txt (output), xhpcg (executable),
+provenance.json and origin.json (where the binary came from)
+
+## Result
+- Slurm job: 101
+- Status: VALID
+- Rating: 46.0996 GFLOP/s
+- Total time: 1904.09 s
+
+## Commands
+```bash
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure .#hpcg-mkl-prebuilt -L --out-link ~/gcroots/hpcg-mkl-prebuilt
+for n in compute1 compute2; do nix copy --no-check-sigs --to ssh://scc@$n ~/gcroots/hpcg-mkl-prebuilt; done
+export UWC_NIX_REPO=$HOME/uwc-packages UWC_NIX_WORK=$HOME/uwc-nix-work
+export OMP_NUM_THREADS=1
+export MPI=/nix/store/mf1gkzbyd2v09qv2rbvwxxlcxgd2q51s-intel-mpi-2021.18.0.749
+export HPCG=$(readlink -f ~/gcroots/hpcg-mkl-prebuilt)
+export I_MPI_ROOT="$MPI" I_MPI_HYDRA_BOOTSTRAP=slurm I_MPI_HYDRA_RMK=slurm
+export SLURM_MPI_TYPE=none I_MPI_OFI_PROVIDER=tcp
+export PATH="$MPI/bin:$HOME/gcroots/scc-results/bin:$PATH"
+export LD_LIBRARY_PATH="$MPI/libfabric/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export FI_PROVIDER_PATH="$MPI/libfabric/lib/prov"
+sbatch --nodes=3 --ntasks=48 --ntasks-per-node=16 --cpus-per-task=1 \
+  --mem=57344M --hint=nomultithread --time=01:15:00 --no-requeue --export=ALL \
+  --chdir="$UWC_NIX_WORK" \
+  $UWC_NIX_REPO/tests/hpcg/hpcg.slurm --case score --variant intel-prebuilt \
+  --binary "$HPCG/bin/xhpcg" --mpirun "$MPI/bin/mpirun" \
+  --recipe "$HPCG/share/hpcg-mkl-prebuilt/Make.IMPI_IOMP_AVX512" \
+  --dimensions 128 128 128 \
+  --output ~/uwc-nix-work/results/hpcg-score-intel-prebuilt-1
+```
+
+
+--- submission/specfem3d/README.md ---
+# SPECFEM3D_Cartesian
+---
+## Overview
+SPECFEM3D Cartesian **v4.1.1** was executed on the UWC three-node cluster to simulate seismic wave propagation from the Orkney Earthquakein 2014.
+
+The baseline and heavy simulation ran **48 mpi ranks** with a **spatial decomposition of 6x8**.
+
+---
+
+## Compilers
+We utilised the **GNU** toolchain ( **GCC** / **GFortran 16.2.0**) due to it being already built and tested against our Slurm infrastructure which reduced the time it would have taken for an intel build.
+
+## Dependency Tree
+```
+SPECFEM3D v4.1.1
+├── GNU toolchain
+│   ├── GCC
+│   └── GFortran
+├── Open MPI 5.0.11
+│   ├── PMIx 5.0.11
+│   ├── UCX 1.23.2
+│   └── Libfabric 2.7.0
+└── Parallel HDF5 1.14.6
+    └── Open MPI 5.0.11
+```
+
+---
+
+## Build Proccess
+SPECFEM3D was built using the `uwc-packeges` Nix flake with the support from the GNU compilers, OpenMPI and parallel HDF5.
+
+### Tests and Validations
+
+Before executing the full simulations, we verified executable accessibility across all three nodes,confirmed the MPI task distribution of 16 ranks per node and did verifications of HDF5 compatibility to the patch through shortened simulation tests.
+
+### MPI Implementation
+
+Instead of using OpenMPI's mpirun, we used Slurm's srun to start MPI processes. This was done to let slurm control how the proccesses run, including handling failures and where they can run on the cluster.
+
+### ParaView Issue
+1. **Problem**:
+After the baseline simulation ran successfully, we attempted generating the .mp4 animation using the packaged `ParaView` visualisation workflow. The simulation successfully produced HDF5 and XDMF surface data, `ParaView` failed to render due to the abscence of an OpenGL rendering backend.
+
+2. **Inspection**:
+Some inspections were done and the observed errors included failure to initialize the rendering environment by `GLX`, `EGL` and unavailable `OSMesa` support. After inspecting the packaged `ParaView` it was found that the `Mesa`rendering dependencies were unavailabe.
+
+3. **Fix**:
+The eventual fix was to create an isolated nix shell containing `Mesa` rather than changing the cluster OS configurtion. The software rendering was then configured through `LLVMpipe` and verified `OpenGL` functionality using `glxinfo`.
+
+Once OpenGL was working we rerendered the animation using `ParaView`.
+
+---
+
+## Benchmark Results
+
+| Metric | Baseline | Heavy |
+| --- | --- | --- |
+| Mesh generation (s) | 104.766 | 8.211 |
+| Database generation (s) | 13.306 | 145.656 |
+| Solver runtime (s) | 502.745 | 1566.375 |
+| Total runtime (s) | 620.817 | 1720.242 |
+| Completed time steps | 7700 | 6000 |
+| Receivers collected | 5 | 5 |
+| Slurm exit codes | 0 | 0
+| Configuration verification | Passed | Passed |
+
+
+
+--- submission/wrf/README.md ---
+# WRF Resubmission: Task 1 (CONUS 12 km) and Task 2 (KZN floods) (Team Jargon)
+
+The visualisations for both tasks were handed in with the original submission and are not repeated here.
+
+# Task 1: CONUS 12 km
+
+## What changed
+
+We reran the single-node baseline with 16 ranks instead of 21.
+
+| | Original | Resubmission |
+|---|---|---|
+| Ranks | 21 | 16 |
+| Wall-clock | 1340.1 s (22 min 20 s) | 1261.4 s (21 min 01 s) |
+| Mean s/step | 2.183 | 2.059 |
+
+## Conclusion
+
+The new run was only slightly faster: about 5.7 % better per step, about 79 seconds over the whole run. Because the improvement is this small, changing the rank count from 21 to 16 did not make much of a difference to the baseline.
+
+## Files (Task 1)
+
+- `resubmission/1-node/namelist_and_mpirun.txt`: `namelist.input` and the exact `mpirun` command of the run
+- `resubmission/1-node/rsl_out_0000_and_walltime.txt`: `rsl.out.0000` and the total wall-clock time
+- `resubmission/1-node/diffwrf_output.txt`: `diffwrf.py` output against the NCAR GNU reference
+
+# Task 2: KwaZulu-Natal floods, April 2022
+
+## Result
+
+| | |
+|---|---|
+| Nodes | 3 (`head`, `compute1`, `compute2`) |
+| MPI ranks | 48, 16 per node |
+| Decomposition (`nproc_x` x `nproc_y`) | 6 x 8, chosen by WRF (both left at -1) |
+| Wall-clock, full run | 3183.5 s (0.884 h) |
+| Mean time per step | 1.631 s after the first step (1920 steps) |
+| History output | 149 s of the run was spent writing |
+| Checker | RESULT: PASS, closest to a limit is PSFC at 10 % |
+
+## Setup and run configuration
+
+We used our Intel-compiled WRF 4.7.1 (`em_real`, `ifx`/`icx`, Intel MPI) and ran the warm-up and the full run through Slurm on shared cluster storage.
+
+- Full run: Slurm job 206, nodes `compute[1-2]` and `head`, COMPLETED, exit code 0
+- Launch line: `mpirun -bootstrap slurm -np 48 -ppn 16 ./wrf.exe` (no hostfile; Slurm placed the ranks)
+- Environment: `OMP_NUM_THREADS=1`, `ulimit -s unlimited`, `TMPDIR=/tmp`, `I_MPI_TMPDIR=/tmp` (all in `wrf-full.slurm`)
+- Namelist: the pack's namelist, not edited
+- The pack's Thompson tables loaded (no "ThompMP: computing" in the log)
+
+Because we run NixOS, the first warm-up (job 202) failed at start-up: the Nix shell had no numpy or netCDF4 for the checker. We added them to the `nix-shell` line in the job script.
+
+## Warm-up runs
+
+| Job | Ranks | `-ppn` | Wall-clock | Result | What it showed |
+|---|---|---|---|---|---|
+| 202 | 48 | 16 | n/a | failed at start-up | Python environment was missing numpy and netCDF4; fixed in the job script |
+| 203 | 48 | 16 | 419.5 s | passed | Layout used for the full run |
+
+## The WRF binary and build record
+
+`task2/build/wrf.exe` is a copy of the file the full run used, not a link.
+sha256: `5062a5ca26c54487b507b938cc885f8554efa0028574622775228cfaca566cf4`
+(matches `/nix/store/6jfd7p1xb7bhzk3cdqbn7k80vfkkr41d-wrf-4.7.1/bin/wrf`)
+
+WRF was built with Nix and CMake, not `./configure`, so there is no `configure.wrf` or `compile.log`. The build record (`effective-CMakeCache.txt`, `effective-wrf_config.cmake`, `recipe.nix`, `flake.nix` and the linkage logs) is in `build/` next to this README. `wrf-compat` is only a folder layout linking to the Nix store build.
+
+Build flags (from `build/effective-CMakeCache.txt`): Release, `-fp-model precise -w -ftz -align all -fno-alias -convert big_endian -march=graniterapids -assume byterecl`.
+
+## Files (Task 2, in `task2/`)
+
+| File or folder | What it is |
+|---|---|
+| `benchmark_result.json`, `walltime.txt`, `run_info.txt` | Result, timing and launch record of the full run |
+| `namelist.input`, `namelist.output` | Namelist as given and as written by WRF |
+| `rsl.out.0000`, `rsl.error.0000`, `wrf_launch.log` | WRF logs from rank 0 and the launch |
+| `check_d01.nc` | Checker input written by the run |
+| `wrf-full.slurm`, `wrf-kzn-full-206.out`, `slurm-accounting.txt` | Job script, Slurm output and `sacct` record of job 206 |
+| `build/` | `wrf.exe` (the real file) and its sha256 |
+| `warmup/`, `job/` | Warm-up runs, their job scripts and accounting |
+
+---
+
+
+--- submission/wrf/task2/wrf-optimised/README.md ---
+# WRF Task 2 – Optimised Resubmission
+
+## What we changed and why
+
+After our initial submission, we wanted to see how much
+further we could optimise WRF without changing the actual
+scientific problem.
+
+We made the following changes:
+
+- Changed the domain decomposition from 6 x 8 to 8 x 6
+  to reduce communication overhead between MPI ranks.
+- Increased the number of tiles from 1 to 4 to improve
+  cache locality and reduce memory access overhead.
+- Used scatter pinning to distribute MPI ranks across
+  the available processor resources.
+- Restricted Slurm allocation to physical cores to
+  reduce resource contention between hardware threads.
+
+We kept the same executable, compiler, simulation inputs
+and 48 MPI ranks across all three nodes.
+
+## Warm-up results
+
+| Configuration | Runtime |
+|---|---:|
+| Original | 419.5 s |
+| First optimisation | 420.6 s |
+| Second optimisation | 295.9 s |
+
+Our first optimisation was slightly slower than our
+original run, so we continued experimenting with the
+runtime configuration.
+
+With our second optimisation, we managed to reduce
+the runtime from 419.5 seconds to 295.9 seconds,
+giving us a 29.46% reduction in runtime.
+
+The optimised run passed all numerical validation checks,
+completed all 240 timesteps and had no validation issues.
+
+We did not test each optimisation independently, so we
+cannot say exactly how much each change contributed.
+
+## Full simulation
+
+After seeing the improvement in our warm-up, we ran the
+full eight-hour simulation using the same optimised
+configuration.
+
+| Metric | Original | Optimised |
+|---|---:|---:|
+| Runtime | 3183.5 s | 2278.2 s |
+| Mean timestep | 1.631 s | 1.167 s |
+| Timesteps completed | 1920 | 1920 |
+| Hourly output frames | 9 | 9 |
+| Numerical validation | PASS | PASS |
+
+We managed to bring our full simulation runtime down
+from 53 minutes and 3.5 seconds to 37 minutes and
+58.2 seconds.
+
+This gave us a 28.44% reduction in runtime, saving
+15 minutes and 5.3 seconds.
+
+The full simulation passed all numerical validation
+checks, completed all 1920 timesteps and produced all
+9 required hourly output frames.
+
+There were no validation problems or judges' review
+flags. The largest RMS error was only 10.48% of its
+allowed tolerance.
+
+We achieved this improvement without changing the
+scientific problem, executable or number of MPI ranks.
+
+Slurm job ID: 419
+
+
+=== EMPTY DIRECTORIES ===
+None found.

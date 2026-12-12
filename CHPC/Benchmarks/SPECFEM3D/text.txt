@@ -1,0 +1,1598 @@
+I'm Running my benchmark rn which is ECSim, my teammate wants to start getting familiar with SPECFEM3D while we wait, he's gonna take take over the chat from here For SPECFEM3D, we can work through the following while ECSim runs: Understand SPECFEM3D — what it simulates, how it works and what th
+
+PASTED
+
+That's the entire history of the SPECFEM3D benchmark on our cluster. I want to start optimising the results so read through the entire thing and tell me anything outstanding you need to know before we start optimising tf outa this thing
+
+WE HAVE TO GET THE BEST RESULTS, I'm learning with every step we do so tell me in md, don't generate the md file, just have it as part of the response after for documentation.
+The documentation is suppose to breakdown stuff I need to know about achieving an optimal result so make sure you use simple wording to explain complex concepts.
+Also tell me what you know after reading so ik you have the right context
+
+Where we are before optimising
+What I understand from the history
+The benchmark: SPECFEM3D v4.1.1, 2014 Orkney earthquake. It runs as a three-program pipeline (mesher, database generator, solver). The three nodes are head, compute1 and compute2, with 16 physical cores each (32 logical, so SMT is on).
+Our setup:
+GNU toolchain (GCC/GFortran 16.2.0 runtime)
+Open MPI 5.0.11
+parallel HDF5 1.14.6, plus the upstream HDF5 patch
+48 ranks (16 per node), 6×8 decomposition
+launched with srun --mpi=pmix --cpu-bind=cores
+What's scored:
+Stage 1 (baseline completes) and Stage 2 (movie) are done.
+Only Stage 3, the heavy run, rewards speed, so we optimise the heavy run only.
+Our submitted numbers (single run each):
+	Baseline	Heavy
+Mesher	104.8 s	8.2 s
+Databases	13.3 s	145.7 s
+Solver	502.7 s	1566.4 s
+Total	620.8 s	1720.2 s
+Time per step	64.7 ms	258.7 ms
+Where the heavy time goes: the solver is about 91% of the total and databases about 8.5%. The solver is therefore where the gains are.
+Build flags we've seen: -O2 -g, with no -march and no -O3. We've only seen the C flags line, not the Fortran ones. If the binary is generic x86-64, it's probably not using the CPU's wide vector units. That's likely our biggest free win.
+Other facts that matter:
+/home is NFS-mounted from head, so run directories and databases live on NFS.
+--keep-databases was used, so we can re-run only the solver without regenerating everything.
+An Intel build was about 10% faster in a 200-step practice test, but I never saw the Intel runner realised on the cluster.
+
+Recap of the last step (for your notes):
+
+Submission assembled under ~/uwc-nix-work/submission/specfem3d/ and submitted.
+Baseline and heavy outputs, binaries, patch, README, MP4 and provenance are all in it.
+That submitted folder and the two result folders are our untouchable reference.
+
+Right now we are basically trying to find out the rules and the hardware facts so we can pick optimisations that are allowed, safe and actually worth the time.
+
+What I need from you before we start
+
+A. Rules (blocking, because they decide what counts)
+
+Is Stage 3 scored on solver time only or total time (mesher + databases + solver)? This changes how much the 145 s database step matters.
+Can we resubmit after submitting? What is the final deadline?
+For Stage 3, what may we change? I assume decomposition, compiler, flags and MPI settings are free, and the physics, mesh, DT and NSTEP are not. Does the README or a mentor say anything about Par_file output options such as NTSTEP_BETWEEN_OUTPUT_INFO?
+Is the cluster free for exclusive use, and who else needs it?
+
+B. Hardware and build facts (read-only commands, run on head)
+
+CPU model and vector support on all three nodes:
+
+bash
+srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; lscpu | grep -E "Model name|Socket|Thread|NUMA node|L2|L3"; grep -o -w -E "avx2|avx512f|fma" /proc/cpuinfo | sort -u'
+srun -N3 -n3 --ntasks-per-node=1 runs the command once on each of the 3 nodes.
+bash -c '...' runs the quoted text as a shell command on each node.
+lscpu prints CPU details and grep -E keeps only the lines matching any of the |-separated words.
+The second grep reads /proc/cpuinfo and -o prints only the matching words.
+-w matches whole words and sort -u removes duplicates.
+
+Network speed, because MPI messages between nodes use this:
+
+bash
+for i in /sys/class/net/*; do echo "$(basename $i) $(cat $i/speed 2>/dev/null)"; done
+The loop visits each network interface, and speed holds its link speed in Mbit/s.
+2>/dev/null hides errors for interfaces that have no speed.
+
+Full compile flags, including the Fortran ones:
+
+bash
+grep -nE '^(FC|FCFLAGS|FLAGS_CHECK|FLAGS_NO_CHECK|CFLAGS|OMP)' ~/uwc-nix-work/results/specfem3d/baseline-20261208-041457/scripts/effective-Makefile
+git -C ~/uwc-packages grep -il specfem
+-n shows line numbers.
+-C tells git which folder to look in.
+-i ignores case and -l lists only the file names.
+
+Local disk on a compute node (this is only a question for later I/O tuning):
+
+bash
+srun -p main -N1 -w compute1 bash -c 'df -h /tmp /dev/shm; lsblk -d -o NAME,SIZE,ROTA,MOUNTPOINT'
+
+C. Two oddities I want explained
+
+The baseline mesher took 104.8 s but the heavy one, with 4× the elements, took 8.2 s. That points to first-run or cold-cache effects. It also means one run per setting isn't trustworthy, so we'll repeat runs.
+We have no reference to compare optimised results against except our submitted seismograms.h5. I'll use that as ground truth.
+Optimisation guide (simple version)
+1. What are we optimising?
+
+Wall-clock time is the real elapsed time from start to finish, the time a stopwatch would show. For the heavy run it is about 1720 s.
+
+Amdahl's law says that speeding up a part of a program can only help in proportion to how much of the total that part takes. Recall that this means:
+
+Making the solver 10% faster saves about 157 s.
+Making the mesher 10% faster saves under 1 s.
+So the order of priority is solver first, databases second, and the mesher is ignored.
+2. The levers, ranked
+Lever	What it is	Risk	Expected payoff
+Compiler flags (-O3, -march=native)	Tell the compiler to optimise harder and use this exact CPU's tricks	Low–medium	Possibly large
+Number of ranks (32 / 48 / 96)	How many MPI processes we use	Low	Unknown, so test
+Decomposition shape (6×8, 8×6, 4×12…)	How the map is cut up	Low	Small–medium
+Process placement and binding	Which process sits on which core	Low	Small
+MPI transport settings	How messages travel between nodes	Medium	Depends on the network
+I/O location (NFS vs local)	Where the databases get written	Medium	Up to about 8% of total
+Intel compilers (ifx)	A different compiler, about 10% faster in an earlier short test	Medium (build effort)	About 10%, unconfirmed
+OpenMP + MPI hybrid, PGO	Advanced options	High	Unknown, so later
+3. Concepts you need
+
+Vectorisation (SIMD) is a CPU feature that does the same maths on several numbers in one instruction. Recall that this means:
+
+A wide register (AVX2 holds 4 doubles, AVX-512 holds 8) does several additions at once.
+A "generic" build can only use old narrow instructions, so we'd be leaving speed unused.
+-march=native means "build for the CPU I'm running on". It must match the CPU that runs the binary, or you get "Illegal instruction" crashes.
+That's why all 3 nodes must be the same CPU model (check with the lscpu command above).
+
+-O2 vs -O3 are compiler effort levels.
+
+-O3 does more aggressive loop work.
+It usually helps number-crunching but isn't guaranteed to.
+We test it rather than assume.
+
+-ffast-math lets the compiler bend floating-point rules for speed.
+
+It can change results slightly.
+We avoid it, because our seismograms must stay trustworthy.
+
+Compute-bound vs memory-bound.
+
+Compute-bound means the CPU maths is the limit.
+Memory-bound means waiting for data from RAM is the limit.
+SPECFEM3D is often partly memory-bound. If so, flags help less and using fewer cores per node may cost little.
+
+Hyperthreading (SMT) is two logical CPUs sharing one physical core.
+
+It rarely doubles speed.
+For memory-heavy codes it can help or hurt.
+We test 48 vs 96 ranks and don't guess.
+
+Halo exchange is the neighbour-to-neighbour data swap each time step.
+
+Each rank trades its boundary data with its neighbours.
+Surface-to-volume ratio is boundary size compared with work size.
+Compact blocks have less boundary per unit of work, so they communicate less.
+Which blocks end up on different nodes matters, because cross-node traffic is slower than within a node.
+A 1 Gbit network would make this far more important than a fast one.
+
+Load imbalance.
+
+Every step waits for the slowest rank.
+If one rank is slower (for example, head also runs Slurm and serves NFS), the whole job runs at that rank's speed.
+Testing 32 ranks on just the two compute nodes would reveal this.
+
+Strong scaling means the same problem on more cores. Recall that this means:
+
+It does not double in speed when you double the cores.
+Communication and waiting eat into the gain.
+More ranks can even be slower.
+
+Run-to-run noise is the natural variation between identical runs.
+
+Our single runs can't tell a 2% gain from noise.
+We run each setting at least 3 times and compare the average and the spread.
+4. How we'll test (method)
+Change one thing at a time. Otherwise we can't tell what helped.
+Use short runs for ranking. The heavy mesh with NSTEP around 300 takes a few minutes. Compare the "mean elapsed time per time step" in output_solver.txt. Short runs are for tuning only. The final scored run must be the full, unmodified 6000 steps.
+Save time on solver-only changes. If only the xspecfem3D binary changes, reuse DATABASES_MPI and run only the solver. Whenever the rank count or decomposition changes, regenerate the mesh and databases.
+Write everything in a log table: change, run number, time per step, result vs the submitted run.
+Never overwrite the submitted results or submission folder. Each experiment gets its own new directory.
+5. Correctness checks (non-negotiable)
+
+Speed only counts if the answer is still right.
+
+Compare the new seismograms.h5 against the submitted one using h5py and numpy. Small last-digit differences are normal with different flags or rank counts. Large differences are not.
+Quick fingerprint: the heavy run ends with max displacement of about 14.3379450 m.
+Confirm "End of the simulation", 5/5 receivers and 6000 steps written.
+6. Planned order
+Phase 0: re-run heavy unchanged, 2–3 times, to measure noise.
+Phase 1: build a variant with -O3 -march=native (new Nix derivation, old one untouched) and compare.
+Phase 2: ranks 32 / 48 / 96, then the decomposition shapes. 6×8 and 8×6 are known to divide the mesh, and the others need a quick mesher test.
+Phase 3: --cpu-bind and placement tweaks, then the MPI/UCX transport settings once we know the network.
+Phase 4: I/O location, then Intel (ifx) if the CPU is Intel and the rules allow it.
+Final: one clean full run of the best configuration, repeated, and the README updated with evidence.
+
+Recap of what to bring back (for your notes):
+
+Answers to A1–A4 (scoring, resubmission, allowed changes, cluster access).
+Outputs of the four read-only command groups in B.
+
+Once I have those, I can tell you exactly which levers are worth pulling first.
+
+File: /home/scc/uwc-nix-work/results/specfem3d/baseline-20261208-041457/DATABASES_MPI/external_mesh.h5 Size: 24033624064 Blocks: 13308720 IO Block: 4096 regular file Device: 8,19 Inode: 18878345 Links: 1 Access: (0644/-rw-r--r--) Uid: ( 1000/ scc) Gid: ( 1000/ scc) Acc
+
+PASTED
+
+[scc@head:~/uwc-packages]$ cd ~/uwc-packages echo "===== PACKAGE DIRECTORIES =====" find pkgs -maxdepth 3 -type d -print echo "===== FLAKE REFERENCES TO SPECFEM =====" grep -ni -C 5 "specfem" flake.nix echo "===== SPECFEM TEST FILES =====" ls -lah tests/specfem3d echo "===== BENCHMARK
+
+PASTED
+
+That's the entire history of the SPECFEM3D benchmark on our cluster. I want to start optimising the results so read through the entire thing and tell me anything outstanding you need to know before we start optimising tf outa this thing WE HAVE TO GET THE BEST RESULTS, I'm learning with every
+
+PASTED
+
+Here's more context, help me solve the mesh issue so I can move on to trying to optimise, Kieren's almost done and I'm not sure if I need to build the intel runner or how to honestly, in our nix cluster.
+He said I should enqueue the job
+
+Mesh issue, Intel runner and enqueueing
+
+Short version:
+
+The mesher mystery doesn't block optimising. The odd number is in the baseline run, which isn't scored on speed. The heavy mesher took 8 s, about 0.5% of the 1720 s total.
+Yes, build the Intel runner. It's one command, because the recipe already exists in the flake.
+"Enqueue the job" means sbatch. Slurm holds your job in the queue and starts it when the nodes free up, so you never collide with Kieran.
+1. The mesh issue
+
+What's solved
+
+Traceability. Both run.json files say job 126 because both runs were steps inside one salloc allocation. The sacct output splits them cleanly: steps 126.1–126.3 are the baseline and 126.4–126.6 are the heavy run. Slurm's elapsed times match timing.json (1:45 ≈ 104.8 s, 0:08 ≈ 8.2 s, 2:26 ≈ 145.7 s, 26:06 ≈ 1566 s), so the timings are real, not a logging bug.
+Which decompositions are legal. The Mesh_Par_file says USE_REGULAR_MESH = .true., and its comment says NEX just has to be a multiple of NPROC. A regular mesh is a uniform grid with no refinement layers. So any xi×eta layout where xi divides 288 and eta divides 192 is valid. There's no hidden rule, which settles the "not yet validated" worry.
+
+What's not solved: why the baseline mesher took about 105 s while a mesh four times bigger took 8 s.
+
+My best guess is a one-time first-run cost, since nothing in SPECFEM makes a smaller mesh take 13× longer.
+The baseline was the first SPECFEM step on these nodes, so cold caches (data not yet loaded into RAM) or first-time HDF5/NFS file creation are plausible.
+I can't prove that from the files. A cheap test later is to re-run just the baseline mesher and see if it drops to a few seconds.
+The rule for us: the first run after a quiet period is a throwaway warm-up, and we repeat every timing at least twice.
+
+What matters more: the heavy databases step took 145.7 s, which is 11× the baseline for a 4× mesh. That's likely I/O (disk reads and writes), and it's the second-biggest slice of the heavy run (8.5%).
+
+A disk trap to know about. stat showed the heavy external_mesh.h5 as 94.9 GB, but only 53,123,208 blocks of 512 bytes are allocated, about 27 GB. HDF5 leaves holes, which is called a sparse file (a file whose apparent size is bigger than the disk space it actually uses). ls -l shows the apparent size and du -sh shows real usage. Your / had 155 GB free on Dec 10, down from 379 GB on Dec 8, so delete experiment run folders when you're done with them.
+
+2. The Intel runner: do you need to build it?
+
+Yes. ~/gcroots only has specfem-orkney-gnu. In flake.nix, specfem-orkney (no suffix) is wired to tuned.specfem3d-intel, and the -gnu one is what you ran.
+
+	GNU (what we ran)	Intel (specfem-orkney)
+Compiler	gfortran 16.2	ifx
+MPI	Open MPI 5.0.11	Intel MPI
+HDF5	1.14.6	1.14.6 built with Intel
+Flags	generic x86-64; -O3 comes from FLAGS_CHECK	-O2 -fp-model=precise -march=graniterapids
+Compiler flags are options that tell the compiler how to translate the code into CPU instructions.
+-march=graniterapids means "use this exact CPU's instructions", including AVX-512 (wide vector maths), which your Xeon 6517P has.
+None of the GNU flags we've seen contain a -march. My earlier -O2/-O3 notes contradicted each other. The compile line has -O2 then -O3, and the last one wins, so the grep below settles it.
+Intel changes the compiler, MPI and HDF5 all at once. So it tells us whether the Intel package is faster, not why. To isolate the compiler we'd later build GNU with an explicit -march=graniterapids.
+Nix gotcha: Nix's compiler wrapper silently strips -march=native. Always write the explicit name, like graniterapids.
+
+Do now (read-only, safe while Kieran runs):
+
+bash
+cd ~/uwc-packages
+nix build "git+file:$PWD#specfem-orkney" --dry-run
+specfem-orkney run --help
+df -h /
+du -sh ~/uwc-nix-work/results/specfem3d/heavy-20261208-053922/DATABASES_MPI
+grep -nE '^(FC|FCFLAGS|FLAGS_CHECK|CFLAGS|MPIFC)[[:space:]]*=' \
+  ~/uwc-nix-work/results/specfem3d/heavy-20261208-053922/scripts/effective-Makefile
+nix build builds one output of the flake, and git+file:$PWD#specfem-orkney means "the flake in this folder, output specfem-orkney".
+--dry-run only prints what it would build or download.
+If the dry run lists Intel compilers or oneAPI to fetch or compile, stop and send it to me. Your WRF and HPL Intel builds probably already put them in the store.
+run --help shows the real option for short practice runs. I won't guess it.
+du -sh prints real disk usage, and -n on grep prints line numbers.
+
+Do when the nodes are free (this uses CPU, so don't do it mid-benchmark):
+
+bash
+cd ~/uwc-packages
+nix build "git+file:$PWD#specfem-orkney" --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+--out-link creates the named symlink, which also protects the build from nix-collect-garbage. That's the same trick as the rest of ~/gcroots.
+--print-out-paths prints the store path it made.
+
+Then confirm what you got:
+
+bash
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney --help
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+
+The second command should list Intel MPI and ifx. The Intel SPECFEM package has the same name as the GNU one, so tell them apart by their hash.
+
+3. Enqueue it
+
+Create the job script. The quoted 'EOF' stops your shell expanding variables while writing the file.
+
+bash
+cat > ~/uwc-nix-work/scripts/spec-heavy-intel.sbatch <<'EOF'
+#!/usr/bin/env bash
+#SBATCH --job-name=spec-heavy-intel
+#SBATCH --partition=main
+#SBATCH --nodes=3
+#SBATCH --ntasks=48
+#SBATCH --ntasks-per-node=16
+#SBATCH --cpus-per-task=1
+#SBATCH --hint=nomultithread
+#SBATCH --exclusive
+#SBATCH --time=01:15:00
+#SBATCH --output=%x-%j.out
+set -euo pipefail
+export UWC_NIX_WORK="$HOME/uwc-nix-work"
+export UWC_BEST="$UWC_NIX_WORK/BEST"
+export OMP_NUM_THREADS=1
+export PATH="$HOME/gcroots/specfem-orkney-intel/bin:$HOME/gcroots/scc-results/bin:$PATH"
+RUN="$UWC_NIX_WORK/results/specfem3d-opt/intel-heavy-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$(dirname "$RUN")"
+echo "job=$SLURM_JOB_ID run=$RUN"
+specfem-orkney run orkney-heavy --ranks 48 --nodes 3 --run-dir "$RUN" --keep-databases
+specfem-orkney verify "$RUN"
+EOF
+sbatch --test-only ~/uwc-nix-work/scripts/spec-heavy-intel.sbatch
+Each #SBATCH line is a resource request, the same ones you used in salloc. --hint=nomultithread means one rank per physical core, and --exclusive means you get whole nodes.
+--test-only checks the script and shows an estimated start time without submitting anything.
+Submit for real with sbatch <file>. Watch with squeue -u scc, and check afterwards with sacct -j <jobid>.
+Don't run specfem-orkney record on experiment runs. That's for official results.
+If it fails at launch with a PMI error, send me commands.txt from the run folder. Intel MPI may need a different launcher than --mpi=pmix.
+I used a full heavy run (about 28 min) because it needs no unconfirmed options and is directly comparable to your 1566 s. Run it twice, because the second run is your repeat. Once --help shows the short-run option, we'll switch to cheap 4-minute tests.
+Recap for your notes
+Mesher anomaly: real but harmless. It's in the unscored baseline, probably a first-run effect, and we use warm-up runs and repeats.
+Job 126: the baseline and heavy runs were separate steps of one allocation, so it's fully traceable.
+Intel runner: it's specfem-orkney in the flake and isn't built yet. We dry-run first, then build to ~/gcroots.
+Enqueue: a sbatch script holds the experiment until nodes free up.
+Disk: about 27 GB real per heavy run, with 155 GB free, so clean up after each experiment.
+
+Right now we are basically trying to get the Intel build ready and queued so we can get our first real comparison against the 1566 s GNU solver time.
+
+Documentation (copy-paste)
+markdown
+# SPECFEM3D optimisation notes: mesh, Intel build, enqueueing
+
+## 1. The mesher timing anomaly
+- **Observed:** baseline mesher 104.8 s, heavy mesher 8.2 s, even though the heavy mesh has 4x the elements.
+- **Slurm confirms it** (steps 126.1 to 126.6 in one allocation), so it is not a logging bug.
+- **Best guess:** a one-time first-run cost (cold cache, first file creation). Not proven.
+- **Why it doesn't block us:** it is in the baseline (not scored on speed). The heavy mesher is about 0.5% of total time.
+- **Rule:** treat the first run after a quiet period as a warm-up, and repeat every timing at least twice.
+
+## 2. Sparse files (why disk numbers look odd)
+A *sparse file* is a file whose apparent size is bigger than the disk it really uses.
+- `ls -l` shows apparent size, `du -sh` shows real usage.
+- Heavy `external_mesh.h5`: about 89 GB apparent, about 27 GB real.
+- Delete experiment run folders when finished. Check space with `df -h /`.
+
+## 3. Which decompositions are legal
+`USE_REGULAR_MESH = .true.` means a uniform grid, so we only need:
+- `NEX_XI` divisible by `NPROC_XI` (288 / xi)
+- `NEX_ETA` divisible by `NPROC_ETA` (192 / eta)
+Ideas to test later: 6x8 (current), 8x6, 4x12, 16x3. Layouts where xi divides 16 give each node whole rows of slices, so node borders are straight lines. Estimated gain is small (a few %), so test it, don't assume it.
+
+## 4. GNU vs Intel package
+A *compiler flag* tells the compiler how to translate code into CPU instructions.
+| | GNU (submitted) | Intel (`specfem-orkney`) |
+|---|---|---|
+| Compiler | gfortran 16.2 | ifx |
+| MPI | Open MPI 5.0.11 | Intel MPI |
+| Flags | generic x86-64, `-O3` via FLAGS_CHECK | `-O2 -fp-model=precise -march=graniterapids` |
+- Intel changes compiler + MPI + HDF5 together, so it is a *package* comparison.
+- To isolate the compiler: build GNU with explicit `-march=graniterapids`.
+- Nix strips `-march=native`, so always name the architecture explicitly.
+
+## 5. Building the Intel runner
+```bash
+cd ~/uwc-packages
+nix build "git+file:$PWD#specfem-orkney" --dry-run        # preview only
+nix build "git+file:$PWD#specfem-orkney" \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+```
+`--out-link` makes the symlink and protects the build from garbage collection.
+
+## 6. Enqueueing (sbatch)
+```bash
+sbatch --test-only ~/uwc-nix-work/scripts/spec-heavy-intel.sbatch   # check, don't submit
+sbatch ~/uwc-nix-work/scripts/spec-heavy-intel.sbatch               # submit
+squeue -u scc                                                       # queue
+sacct -j <jobid> --format=JobID,JobName,State,Elapsed,ExitCode      # result
+```
+
+## 7. Commands safe to show judges (read-only)
+```bash
+sinfo -N -l                     # node states
+squeue -u scc                   # my jobs
+lscpu | grep -E 'Model name|Thread|Core|Socket'
+ldd <path>/bin/xspecfem3D       # libraries the solver loads
+cat <run>/timing.json <run>/result.json <run>/commands.txt
+sha256sum <run>/bin/*           # exact executables used
+```
+
+## 8. Experiment rules
+- Change one thing at a time. Keep GNU 48 ranks 6x8 as the reference.
+- Repeat each setting at least twice. Compare solver time first (about 91% of the total).
+- Compare new `seismograms.h5` against the submitted one before trusting any speedup.
+- Never experiment inside the submitted run or submission folders.
+
+Send me the dry-run output and the run --help output when you have them, and I'll tell you whether the build is safe to start.
+
+pride@DESKTOP-211UNDE:~/scc-nationals26$ cat SPECFEM3D_Cartesian/README.md SPECFEM3D_Cartesian =================== SPECFEM3D_Cartesian is an open-source spectral-element seismic wave propagation solver developed by the Computational Infrastructure for Geodynamics (CIG) and Princeton University.
+
+PASTED
+Traceability. Both run.json files say job 126 because both runs were steps inside one salloc allocation. The sacct output splits them cleanly: steps 126.1–126.3 are the baseline and 126.4–126.6 are the heavy run. Slurm's elapsed times match timing.json (1:45 ≈ 104.8 s, 0:08 ≈ 8.2 s, 2:26 ≈ 145.7 s, 26:06 ≈ 1566 s), so the timings are real, not a logging bug.
+
+Wait wait wait, some of the things your're saying are scarying me, howcome the step size you're using seems offf from the readme
+
+I've attached the readmes just for validation before we continue
+
+[scc@head:~]$ cat uwc-nix-work/submission/specfem3d/README.md
+# SPECFEM3D_Cartesian
+---
+## Overview
+SPECFEM3D Cartesian **v4.1.1** was executed on the UWC three-node cluster to simulate seismic wave propagation from the Orkney Earthquakein 2014.
+
+The baseline and heavy simulation ran **48 mpi ranks** with a **spatial decomposition of 6x8**.
+
+---
+
+## Compilers
+We utilised the **GNU** toolchain ( **GCC** / **GFortran 16.2.0**) due to it being already built and tested against our Slurm infrastructure which reduced the time it would have taken for an intel build.
+
+## Dependency Tree
+```
+SPECFEM3D v4.1.1
+├── GNU toolchain
+│   ├── GCC
+│   └── GFortran
+├── Open MPI 5.0.11
+│   ├── PMIx 5.0.11
+│   ├── UCX 1.23.2
+│   └── Libfabric 2.7.0
+└── Parallel HDF5 1.14.6
+    └── Open MPI 5.0.11
+```
+
+---
+
+## Build Proccess
+SPECFEM3D was built using the `uwc-packeges` Nix flake with the support from the GNU compilers, OpenMPI and parallel HDF5.
+
+### Tests and Validations
+
+Before executing the full simulations, we verified executable accessibility across all three nodes,confirmed the MPI task distribution of 16 ranks per node and did verifications of HDF5 compatibility to the patch through shortened simulation tests.
+
+### MPI Implementation
+
+Instead of using OpenMPI's mpirun, we used Slurm's srun to start MPI processes. This was done to let slurm control how the proccesses run, including handling failures and where they can run on the cluster.
+
+### ParaView Issue
+1. **Problem**:
+After the baseline simulation ran successfully, we attempted generating the .mp4 animation using the packaged `ParaView` visualisation workflow. The simulation successfully produced HDF5 and XDMF surface data, `ParaView` failed to render due to the abscence of an OpenGL rendering backend.
+
+2. **Inspection**:
+Some inspections were done and the observed errors included failure to initialize the rendering environment by `GLX`, `EGL` and unavailable `OSMesa` support. After inspecting the packaged `ParaView` it was found that the `Mesa`rendering dependencies were unavailabe.
+
+3. **Fix**:
+The eventual fix was to create an isolated nix shell containing `Mesa` rather than changing the cluster OS configurtion. The software rendering was then configured through `LLVMpipe` and verified `OpenGL` functionality using `glxinfo`.
+
+Once OpenGL was working we rerendered the animation using `ParaView`.
+
+---
+
+## Benchmark Results
+
+| Metric | Baseline | Heavy |
+| --- | --- | --- |
+| Mesh generation (s) | 104.766 | 8.211 |
+| Database generation (s) | 13.306 | 145.656 |
+| Solver runtime (s) | 502.745 | 1566.375 |
+| Total runtime (s) | 620.817 | 1720.242 |
+| Completed time steps | 7700 | 6000 |
+| Receivers collected | 5 | 5 |
+| Slurm exit codes | 0 | 0
+| Configuration verification | Passed | Passed |
+Nothing is wrong with the step size. The word "steps" meant two different things.
+
+The excerpt you attached says "steps 126.1–126.3 are the baseline and 126.4–126.6 are the heavy run". Those are Slurm job steps, and they are not the simulation's time steps. My wording was ambiguous, so the confusion is on me.
+
+Term	What it is	Where you see it	Our values
+Slurm job step	One program launch (one srun) inside a Slurm allocation.	sacct: 126.1, 126.4…	126.1 = baseline mesher, 126.2 = baseline databases, 126.3 = baseline solver. 126.4–126.6 = the same three for the heavy run.
+Time step (NSTEP)	One tick of the simulated earthquake.	Par_file	7700 baseline, 6000 heavy
+Step size (DT)	How many simulated seconds each tick covers.	Par_file	0.0055 s baseline, 0.00275 s heavy
+
+The numbers I quoted (1:45, 0:08, 2:26, 26:06) were wall-clock durations of Slurm steps. I only used them to show that Slurm's clock matches timing.json. They were never time steps or DT.
+
+Our runs against the README, line by line
+
+Your own diff output and the cat of both Mesh_Par_files confirm all of this:
+
+README says (heavy)	Our heavy run	Match?
+NSTEP 6000	6000	✅
+DT 0.00275	0.00275	✅
+MOVIE_SURFACE, CREATE_SHAKEMAP .false.	both .false.	✅
+NEX_XI 288, NEX_ETA 192	288, 192	✅
+Five NREGIONS lines with 288 … 192	exactly those	✅
+Max suggested step about 3.6e-3 s	0.00359999994 s (result.json)	✅
+Baseline NSTEP 7700, DT 0.0055	7700, 0.0055	✅
+CFL stability limit: this is the largest step size at which the simulation stays numerically stable (CFL is short for Courant–Friedrichs–Lewy). Recall that this means our DT of 0.00275 is about 76% of the limit, so it's safe.
+Input files: your diff -q check showed CMTSOLUTION, STATIONS, interfaces.dat and flat1-5.dat identical between runs, as the README requires.
+A separate number you may spot later: the mesher's own printout gave a slightly different suggested step (0.0034). The README says to check output_generate_databases.txt, which gives 0.0036. Either way, 0.00275 is below both.
+What the README tells us for optimising
+
+Reading it properly answers some questions I asked you earlier:
+
+What's scored: the README says to "minimise total solver runtime" and to "time the heavy solver execution". So the score is most likely the xspecfem3D solver time (1566 s for us), not the whole pipeline. It's still worth confirming with the organisers. The mesher and databases steps matter far less, which is good news.
+What we may tune: the README says to keep "your optimal NPROC, NPROC_XI, and NPROC_ETA decomposition". So tuning the decomposition is explicitly expected.
+What we must not touch: the heavy values in the table above (NSTEP, DT, NEX_*, regions, movie/shakemap off) and the physics files.
+What it recommends: FCFLAGS="-O3 -march=<CPU_ARCH>". Our submitted build is -O2 with no -march. That is why the Intel build and an explicit-architecture GNU build are our best first experiments.
+Gap in the submitted README
+
+Required item 1 asks for compiler flags, decomposition parameters and exact run commands. The README you pasted doesn't list them. They exist only in effective-Makefile and commands.txt. If resubmission is allowed, add this block:
+
+markdown
+## Compiler flags
+Fortran: `-g -O2` (`FCFLAGS`) with `-O3 -finline-functions` in `FLAGS_CHECK`; C: `-g -O2`.
+No architecture flag was used. See `scripts/effective-Makefile`.
+
+## Decomposition parameters
+| Parameter | Baseline | Heavy |
+|---|---|---|
+| NPROC (Par_file) | 48 | 48 |
+| NPROC_XI x NPROC_ETA (Mesh_Par_file) | 6 x 8 | 6 x 8 |
+| NEX_XI x NEX_ETA | 144 x 96 | 288 x 192 |
+| NSTEP / DT | 7700 / 0.0055 | 6000 / 0.00275 |
+
+## Exact launch commands
+Each stage was launched with (full commands in `baseline/commands.txt`, `heavy/commands.txt`):
+`srun --mpi=pmix --nodes=3 --ntasks=48 --ntasks-per-node=16 --cpus-per-task=1 --cpu-bind=cores --kill-on-bad-exit=1 ./bin/<xmeshfem3D|xgenerate_databases|xspecfem3D>`
+Recap for your notes
+Slurm step vs time step: 126.x are program launches, while NSTEP/DT are simulation settings.
+Our runs match the README: the heavy settings and the stability limit all check out.
+Scoring: most likely solver time only, and decomposition tuning is allowed.
+README gap: flags, parameters and commands should be listed in it.
+
+Right now we are basically trying to confirm our results are valid and our rules are clear so we can run optimisation experiments without any doubt about the baseline.
+
+If you're happy, send me the --dry-run and specfem-orkney run --help outputs. Then we can sort out the Intel build.
+
+cd ~/uwc-packages
+nix build "git+file:$PWD#specfem-orkney" --out-link ~/gcroots/specfem-orkney-intel --print-out-p
+
+[scc@head:~/uwc-packages]$ cd ~/uwc-packages
+nix build "git+file:$PWD#specfem-orkney" --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+warning: Git tree '/home/scc/uwc-packages' is dirty
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
+
+       … while evaluating derivation 'specfem-orkney-1'
+         whose name attribute is located at «github:nixos/nixpkgs/3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b?narHash=sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4%3D»/pkgs/stdenv/generic/make-derivation.nix:651:11
+
+       … while evaluating attribute 'installPhase' of derivation 'specfem-orkney-1'
+         at /home/scc/uwc-packages/tests/specfem3d/orkney-tools.nix:21:5:
+           20|     nativeBuildInputs = [makeWrapper];
+           21|     installPhase = ''
+             |     ^
+           22|       mkdir -p $out/libexec $out/share/specfem3d-orkney
+
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: Refusing to evaluate package 'icx-wrapper-2026.1.1.22' in /nix/store/pbcj8sdvyhiippxm1dfb5amrzrq8j8r6-source/pkgs/build-support/cc-wrapper/default.nix:1064 because it has an unfree license (‘intel-eula’)
+       a) To temporarily allow unfree packages, you can use an environment variable
+          for a single invocation of the nix tools.
+
+            $ export NIXPKGS_ALLOW_UNFREE=1
+
+          Note: When using nix shell, nix build, nix develop, etc with a flake,
+                then pass --impure in order to allow use of environment variables.
+
+       b) For nixos-rebuild you can set
+         { nixpkgs.config.allowUnfree = true; }
+       in configuration.nix to override this.
+
+       Alternatively you can configure a predicate to allow specific packages:
+         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+             "icx-wrapper"
+           ];
+         }
+
+       c) For nix-env, nix-build, nix-shell or any other Nix command you can add
+         { allowUnfree = true; }
+       to ~/.config/nixpkgs/config.nix.
+
+[scc@head:~/uwc-packages]$
+
+This error is expected, and the fix is safe
+
+What happened: Nix refused to evaluate the Intel compiler wrapper (icx-wrapper) because Intel's licence is "unfree".
+
+An unfree package is software whose licence isn't open source. Nix blocks these by default so you never use one by accident.
+The refusal is Nix's default safety setting. It isn't a bug in our package and it isn't broken. Your other Intel builds (HPL, WRF) needed the same permission, so the team has dealt with this before.
+Nothing was built or changed. The error came during evaluation (Nix reading the recipe), before any compiling started.
+
+The two warnings in the output are separate things:
+
+Git tree is dirty is harmless. It means ~/uwc-packages has uncommitted or untracked files (your done, echo, ssh and the PNGs). Untracked files aren't included in the flake, so the build is unaffected. For provenance, record git rev-parse HEAD and git status --short alongside each experiment.
+The unfree error is the real blocker. Error message option (a) is the one we want.
+The fix, in order
+
+1. Check how the team did it before. We should follow their convention rather than invent one.
+
+bash
+cd ~/uwc-packages
+grep -rn "ALLOW_UNFREE\|allowUnfree\|--impure" AGENTS.md README.md CONTEXT.md docs ~/uwc-nix-work/scripts 2>/dev/null | head
+grep -rn searches recursively and shows line numbers.
+\| means "or", so it matches any of the three terms.
+2>/dev/null hides "no such file" errors, and head shows only the first 10 matches.
+
+2. Check that Kieran is finished. A compile uses CPU on head, and head is one of the three nodes in a benchmark.
+
+bash
+squeue
+
+If squeue shows only headers, the cluster is idle and we can go ahead.
+
+3. Preview with permission granted.
+
+bash
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure --dry-run
+NIXPKGS_ALLOW_UNFREE=1 sets an environment variable for this one command only. Putting it in front of a command is a shell feature, and it disappears afterwards.
+--impure allows Nix to read environment variables. Flakes normally ignore them, so that builds are reproducible, and without this flag Nix would ignore the variable we just set.
+--dry-run only prints what it would download or build.
+
+What to look for in the preview:
+
+Lines saying "will be fetched" are quick downloads from the cache.
+Lines saying "will be built" are real compiles. I expect only HDF5 and SPECFEM themselves, because your WRF and HPL Intel builds likely already put ifx, icx and Intel MPI in the store. That's a guess and not confirmed, so check the list.
+If it wants to build Intel compilers or MPI from scratch, stop and send me the output.
+
+4. Build it (only if the preview looks reasonable). Use tmux so an SSH drop doesn't kill it.
+
+bash
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+
+Detach with Ctrl+b then d, and reattach with tmux attach -t intelbuild.
+
+5. Verify what you got.
+
+bash
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney --help
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+
+The second command should list intel-mpi and ifx paths. That is the proof the Intel toolchain is in this build and not GNU.
+
+What --impure doesn't do
+It doesn't touch the cluster configuration, the GNU build or your submission.
+The new build lands in its own store path with its own hash. Your specfem-orkney-gnu link stays untouched.
+The cost is slightly weaker reproducibility, because the build now depends on an environment variable. For documentation, write down the exact command including NIXPKGS_ALLOW_UNFREE=1 … --impure.
+Recap for your notes
+Error cause: Intel's compiler licence counts as unfree, and Nix blocks that by default.
+Fix: NIXPKGS_ALLOW_UNFREE=1 plus --impure, applied to a single command.
+Order: check the team's convention, then check the queue, then dry-run, then build in tmux, then verify with --requisites.
+Safety: nothing existing is overwritten, because new builds get new store paths.
+
+Right now we are basically trying to get the Intel SPECFEM build created so we can enqueue the first heavy run and compare it against the 1566 s GNU solver time.
+
+Documentation (copy-paste)
+markdown
+## Building the Intel runner (unfree licence)
+
+**Error:** `Refusing to evaluate package 'icx-wrapper' ... unfree license ('intel-eula')`
+
+- An *unfree package* is software whose licence is not open source. Nix refuses it by default.
+- Fix for one command only: `NIXPKGS_ALLOW_UNFREE=1 nix build ... --impure`
+- `--impure` lets Nix read environment variables (flakes ignore them normally).
+- Nothing existing is changed. New builds get new store paths.
+
+```bash
+cd ~/uwc-packages
+squeue                                   # nodes idle?
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure --dry-run
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+```
+
+Provenance to record: `git rev-parse HEAD`, `git status --short`, the exact build command, the store path printed.
+
+Send me the --dry-run output (and the grep result from step 1 if it finds anything) before you do the real build.
+
+4. Build it (only if the preview looks reasonable). Use tmux so an SSH drop doesn't kill it.
+
+bash
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+
+Detach with Ctrl+b then d, and reattach with tmux attach -t intelbuild.
+
+[scc@head:~/uwc-packages]$ cd ~/uwc-packages
+grep -rn "ALLOW_UNFREE\|allowUnfree\|--impure" AGENTS.md README.md CONTEXT.md docs ~/uwc-nix-work/scripts 2>/dev/null | head
+docs/operations.md:77:Explicit Intel selects stream-intel/stream-intel-bench and requires invocation-local unfree evaluation permission (NIXPKGS_ALLOW_UNFREE=1, --impure), alongside actual license permission. Omitted runtime toolchain on nix run .#stream-intel-bench uses the compiled Intel identity, not a second GNU default.
+docs/operations.md:83:MPI=$(nix eval "path:$REPO#$PACKAGE.mpi.outPath" --raw --impure --offline \
+docs/operations.md:89:The Intel evaluation additionally needs NIXPKGS_ALLOW_UNFREE=1; no license grant, realization or allocation is supplied by these examples. srun is site transport, not a substitute MPI-library selection. Slurm receives --case ... --toolchain ... after the script name; future ReFrame must pass the same selection to this interface rather than add independent defaults. Its separate WIP implementation is not changed here.
+docs/maintenance.md:71:An offline missing-input failure means cached prerequisites are absent—not permission to fetch/build. Inspect phase bodies, dependency outputs, flags and wrapper effects. NIXPKGS_ALLOW_UNFREE=1 plus --impure is invocation-local where needed; it is not a license grant. --no-write-lock-file alone does not prohibit in-memory lock updates; pair with no-update when supported by the deployed Nix.
+docs/native-cluster.md:94:use NIXPKGS_ALLOW_UNFREE=1 nix build .#mpi-ring-intel --impure --no-link
+docs/icon-validation.md:67:    --impure --no-write-lock-file --max-jobs 1 --cores 2 \
+docs/icon-validation.md:75:runtime environment and its dependencies; it does not build ICON. --impure`
+docs/icon-build-research.md:285:nix eval --raw --impure --expr '
+
+[scc@head:~/uwc-packages]$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+
+[scc@head:~/uwc-packages]$ NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure --dry-run
+warning: Git tree '/home/scc/uwc-packages' is dirty
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+these 3 derivations will be built:
+  /nix/store/24zjflb8qcs108w1p15pk0d2hg9lj72j-hdf5-fortran-mpi-1.14.6.drv
+  /nix/store/q1pq1bvyzxqbhi4dy03rcbjip3a95cr1-specfem3d-orkney-4.1.1.drv
+  /nix/store/zrnqlv0wza5xv4q0iwyf564dqvgbpmdw-specfem-orkney-1.drv
+
+The dry-run looks good
+
+What it tells us:
+
+Only 3 derivations need building. A derivation is Nix's build recipe for one package.
+hdf5-fortran-mpi-1.14.6 is the Intel-compiled HDF5. It has a different hash from the GNU one (18mf3a1…), so it's a separate build.
+specfem3d-orkney-4.1.1 is the SPECFEM solver itself.
+specfem-orkney-1 is the small wrapper that gives you the specfem-orkney command.
+The Intel compilers and Intel MPI aren't on the build list. They're already in your store, from the WRF and HPL work. That was the thing I wanted to check.
+squeue is empty, so nobody else is using the cluster.
+The team's own docs (docs/operations.md, docs/maintenance.md) use exactly NIXPKGS_ALLOW_UNFREE=1 plus --impure. They also say this is "not a license grant", which means it only switches off Nix's safety block and doesn't replace actual permission to use Intel's tools. You've already built Intel HPL and WRF this way. If you're unsure, ask whoever set those up.
+The Nix search path … does not exist warning is harmless.
+One thing to check first (I need to correct myself)
+
+I told you the Git tree is dirty warning was just your untracked files. I'm not sure that's right. Nix normally ignores untracked files, so the warning may mean someone has edited a tracked file. Your build uses the working folder as it is, so if a teammate changed something related to SPECFEM, you'd build their edit. Both commands are read-only:
+
+bash
+git -C ~/uwc-packages status --short | grep -v '^??'
+git -C ~/uwc-packages diff --stat
+git -C <folder> runs git as if you were in that folder.
+status --short lists changed files, one per line.
+grep -v '^??' hides the lines beginning with ??, which are untracked files, so only real edits remain.
+diff --stat summarises how many lines changed in each tracked file.
+
+If both print nothing, the dirty warning came from something else and you're fine. If they list files like pkgs/tuned.nix or tests/specfem3d/…, send them to me before building.
+
+Then build (step 4 from before)
+bash
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+This compiles the Intel HDF5 and then SPECFEM. The HDF5 build is the slow part. I'd guess somewhere between several minutes and half an hour, but that's a guess.
+It ends by printing a /nix/store/…-specfem-orkney-1 path. That means success.
+If it uses too much of the head node while others need it, add --cores 8 to cap the build's CPU use.
+If it fails, copy the last 40 lines. You can also run nix log <the .drv path from the error> to see the full build log.
+
+Then verify it's really Intel:
+
+bash
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney --help
+specfem-orkney run --help
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+
+Both --help outputs show the available options, and I still need the run --help output to find the short-test option. The last command should list intel-mpi and ifx paths.
+
+Recap for your notes
+Dry-run result: 3 derivations to build (Intel HDF5, SPECFEM, wrapper), and the Intel compilers are already in the store.
+Team convention confirmed: NIXPKGS_ALLOW_UNFREE=1 with --impure is the documented, per-command way.
+Pre-build check: look for edited tracked files, since "dirty" may mean more than I said.
+Build in tmux: an SSH drop then can't kill it.
+
+Right now we are basically trying to build the Intel runner safely so we can queue the first Intel heavy run against our GNU reference of 1566 s.
+
+Documentation (copy-paste)
+markdown
+## Intel runner build: dry-run result
+
+- `nix build ... --dry-run` previews a build without doing it.
+- Result: 3 derivations to build: Intel-built `hdf5-fortran-mpi-1.14.6`, `specfem3d-orkney-4.1.1`, `specfem-orkney-1` (wrapper).
+- Intel compilers and Intel MPI were already in the Nix store (from earlier WRF/HPL builds), so nothing big gets compiled.
+- Team docs (`docs/operations.md`) use `NIXPKGS_ALLOW_UNFREE=1` + `--impure`, applied to one command only.
+
+## "Git tree is dirty": what to check
+Nix builds the working folder as it is. Check for edited tracked files first:
+```bash
+git -C ~/uwc-packages status --short | grep -v '^??'   # hides untracked files
+git -C ~/uwc-packages diff --stat
+```
+Record `git rev-parse HEAD` with each experiment.
+
+## Build and verify
+```bash
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+```
+- `--out-link` keeps a named symlink that protects the build from garbage collection.
+- Detach tmux with `Ctrl+b` then `d`; reattach with `tmux attach -t intelbuild`.
+- Failure? `nix log <drv path>` shows the full build log.
+
+Send me the two git checks first. If they're clean, run the build and send me the verification output.
+
+[scc@head:~/uwc-packages]$ git -C ~/uwc-packages status --short | grep -v '^??'
+git -C ~/uwc-packages diff --stat
+ M pkgs/all-packages.nix
+ M tests/hpl-oneapi/score.py
+ pkgs/all-packages.nix     |  1 +
+ tests/hpl-oneapi/score.py | 25 ++++++++++++++++++++++---
+ 2 files changed, 23 insertions(+), 3 deletions(-)
+
+[scc@head:~/uwc-packages]$
+
+Two modified files, and neither is likely to touch SPECFEM
+tests/hpl-oneapi/score.py: this is the Intel HPL scoring script. SPECFEM doesn't use it.
+pkgs/all-packages.nix: this is the master list of packages. One added line is most likely a new package being registered. Adding a package to a list doesn't change how other packages are built, but I want to see the line to be sure, since a one-line change could in principle touch something SPECFEM depends on.
+
+These look like a teammate's work in progress (probably the HPL tuning). Don't revert, commit or stash them, because they're not yours and that would disrupt their work.
+
+See the one-line change (read-only)
+bash
+git -C ~/uwc-packages diff pkgs/all-packages.nix
+git diff <file> shows exactly what changed in that file.
+Lines starting with + were added and lines starting with - were removed.
+
+How to read the result:
+
+If the added line mentions something like hpl-... or another unrelated package, it's safe and you can build.
+If it mentions specfem, hdf5, intel-mpi, ifx, icx, scotch or openmpi, send it to me before building.
+Why I'm fairly relaxed about it
+
+The --dry-run you ran earlier was already evaluated against this dirty tree. It listed three derivations (hdf5-fortran-mpi, specfem3d-orkney, specfem-orkney) that will be built. A real build of the same tree produces those same ones. If the edit had changed SPECFEM's dependencies, they would already show up as extra things to build, and nothing unexpected did.
+
+You can prove the build matched the preview:
+
+The drv hashes in the dry-run were 24zjflb8… (HDF5), q1pq1bvy… (SPECFEM) and zrnqlv0w… (wrapper).
+After the build, run nix-store --query --deriver ~/gcroots/specfem-orkney-intel and check that it ends in zrnqlv0w…-specfem-orkney-1.drv.
+For your provenance notes (judges like this)
+
+Save the exact working-tree state next to your experiment, so anyone can reproduce it:
+
+bash
+mkdir -p ~/uwc-nix-work/results/specfem3d-opt
+{ git -C ~/uwc-packages rev-parse HEAD; git -C ~/uwc-packages diff; } \
+  > ~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt
+{ …; …; } groups two commands so one > redirect captures both outputs.
+rev-parse HEAD prints the commit ID, and diff prints the uncommitted changes.
+Recap for your notes
+The dirty tree is two unrelated edits, an HPL scoring script and a one-line package-list change.
+Decision rule: the one-line change must not mention SPECFEM, HDF5, Intel compilers/MPI or Open MPI.
+Safety net: the dry-run already used this exact tree, and the deriver check afterwards confirms it.
+Never touch teammates' uncommitted edits. Record them instead.
+
+Right now we are basically trying to confirm nobody's half-finished edit leaks into our build so we can trust the Intel runner we'll benchmark.
+
+Documentation (copy-paste)
+markdown
+## Dirty git tree check (before building)
+
+- *Dirty tree* = the working folder has changes that aren't committed. Nix builds the folder as-is.
+- Found: `pkgs/all-packages.nix` (+1 line) and `tests/hpl-oneapi/score.py` (HPL scoring). Both belong to other work.
+- Inspect: `git -C ~/uwc-packages diff pkgs/all-packages.nix`
+- Safe if the added line is unrelated to specfem / hdf5 / intel-mpi / ifx / icx / openmpi.
+- Do not revert, stash or commit teammates' edits.
+- The dry-run already evaluated this exact tree, so the build matches it.
+  Verify after: `nix-store --query --deriver ~/gcroots/specfem-orkney-intel`
+  (should end in `zrnqlv0w...-specfem-orkney-1.drv`).
+- Save state for provenance:
+```bash
+{ git -C ~/uwc-packages rev-parse HEAD; git -C ~/uwc-packages diff; } \
+  > ~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt
+```
+
+Send me the git diff pkgs/all-packages.nix output. If it's unrelated, start the tmux build from the previous step.
+
+[scc@head:~/uwc-packages]$ git -C ~/uwc-packages diff pkgs/all-packages.nix
+diff --git a/pkgs/all-packages.nix b/pkgs/all-packages.nix
+index 80eba98..f76d66c 100644
+--- a/pkgs/all-packages.nix
++++ b/pkgs/all-packages.nix
+@@ -10,6 +10,7 @@
+   ecsim-x-unpatched = callPackage ./applications/ecsim-x { applyCompatibilityPatches = false; };
+   exahype2 = callPackage ./applications/exahype2 {};
+   exahype2-acoustic = callPackage ./applications/exahype2/acoustic.nix {};
++  exahype2-ccz4 = callPackage ./applications/exahype2/ccz4.nix {};
+   gklib = callPackage ./libraries/gklib {};
+   hemepure = callPackage ./applications/hemepure {};
+   hemextract = callPackage ./applications/hemextract {};
+
+[scc@head:~/uwc-packages]$
+
+Safe to build
+
+The added line registers exahype2-ccz4, which looks like a teammate's ExaHyPE work in progress. It has nothing to do with SPECFEM, HDF5, Intel MPI or the Intel compilers. It only adds a new entry to the package list, and Nix only evaluates entries that someone asks for. So the Intel SPECFEM build is unaffected, and your dry-run already proved that.
+
+Run these in order
+
+1. Save the tree state for provenance (a few seconds).
+
+bash
+mkdir -p ~/uwc-nix-work/results/specfem3d-opt
+{ git -C ~/uwc-packages rev-parse HEAD; git -C ~/uwc-packages diff; } \
+  > ~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt
+
+2. Confirm the queue is still empty, then start the build in tmux.
+
+bash
+squeue
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+If you want to leave some CPU free for teammates, add --cores 8 after --impure.
+Detach with Ctrl+b then d. Reattach with tmux attach -t intelbuild.
+Success ends with a /nix/store/…-specfem-orkney-1 path printed on screen.
+If it fails, send me the last 40 lines.
+
+3. Verify it's really the Intel build.
+
+bash
+nix-store --query --deriver ~/gcroots/specfem-orkney-intel
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney --help
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney run --help
+First command: --deriver should end in zrnqlv0w…-specfem-orkney-1.drv. That matches the dry-run, so the build is the one we previewed.
+Second command: it should list intel-mpi and ifx paths. If it doesn't, we have the wrong toolchain.
+Last two commands: they show the runner's options. I need the run --help output to find the short-test option and to check how it launches Intel MPI, so paste it to me.
+Recap for your notes
+The dirty tree is an HPL script edit plus one new ExaHyPE package entry. Both are unrelated, so we can build.
+Provenance: we saved HEAD plus the uncommitted diff to packages-state-intel.txt.
+Verification is three checks: the deriver hash matches the dry-run, intel-mpi and ifx are in the dependencies, and --help runs.
+
+Right now we are basically trying to produce and verify the Intel runner so we can queue the first Intel heavy run and compare it against our GNU reference of 1566.375 s.
+
+Documentation (copy-paste)
+markdown
+## Dirty tree resolved
+- Uncommitted edits found: `tests/hpl-oneapi/score.py` (HPL scoring) and one added line in `pkgs/all-packages.nix` registering `exahype2-ccz4`.
+- Neither touches SPECFEM, HDF5, Intel MPI or the Intel compilers, so the build is safe.
+- Nix only evaluates package-list entries that are requested, so the new entry does not affect our build.
+- Tree state saved to `~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt` (commit ID + diff).
+
+## Build and verify checklist
+```bash
+squeue                                         # cluster idle?
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+
+nix-store --query --deriver ~/gcroots/specfem-orkney-intel      # ends in zrnqlv0w...-specfem-orkney-1.drv
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d'
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney run --help
+```
+- *Deriver* = the build recipe that produced a store path. A matching hash proves we built what the dry-run previewed.
+- `--cores N` limits how many CPU cores the build uses.
+
+Send me the verification outputs, especially run --help, and we'll write the first Intel job.
+
+> ~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt
+
+2. Confirm the queue is still empty, then start the build in tmux.
+
+bash
+squeue
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+- If you want to leave some CPU free for teammates, add --cores 8 after --impure.
+
+[scc@head:~/uwc-packages]$ mkdir -p ~/uwc-nix-work/results/specfem3d-opt
+{ git -C ~/uwc-packages rev-parse HEAD; git -C ~/uwc-packages diff; } \
+
+~/uwc-nix-work/results/specfem3d-opt/packages-state-intel.txt
+
+[scc@head:~/uwc-packages]$ senqueue
+-bash: senqueue: command not found
+
+[scc@head:~/uwc-packages]$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+
+[scc@head:~/uwc-packages]$ squeue
+tmux new -s intelbuild
+cd ~/uwc-packages
+NIXPKGS_ALLOW_UNFREE=1 nix build "git+file:$PWD#specfem-orkney" --impure \
+  --out-link ~/gcroots/specfem-orkney-intel --print-out-paths
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+[exited]
+warning: Git tree '/home/scc/uwc-packages' is dirty
+warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
+/nix/store/cywmv0r4inmhwjhx4zidiwdkdm8s30di-specfem-orkney-1
+
+[scc@head:~/uwc-packages]$
+
+Is all good, can I proceed?
+
+Yes, the build succeeded, but verify it before queueing anything
+
+What the output shows
+
+It printed /nix/store/cywmv0r4…-specfem-orkney-1. That means the build finished and the store path exists.
+[exited] is tmux closing its window. It isn't an error.
+senqueue was just a typo, and squeue showed an empty queue, so you were clear to build.
+The store-path hash cywmv0r4… differs from the zrnqlv0w… I told you to look for. That's normal. A derivation (.drv) is the build recipe and an output path is what the recipe produced, so they always have different hashes. The check below compares the recipe.
+
+What's not proven yet: that this is really the Intel toolchain, and that it runs. "It built" doesn't prove either. Run these four read-only commands (nothing here uses the compute nodes):
+
+bash
+ls -l ~/gcroots/specfem-orkney-intel
+nix-store --query --deriver ~/gcroots/specfem-orkney-intel
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d|hdf5'
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney run --help
+
+What each should show
+
+ls -l: a symlink pointing to …cywmv0r4…-specfem-orkney-1. That means your gcroot exists, so garbage collection can't delete the build.
+--deriver: a path ending in zrnqlv0w…-specfem-orkney-1.drv. A match means we built exactly what the dry-run previewed.
+--requisites: this lists everything the runner depends on. It should include intel-mpi, an ifx path and a specfem3d-orkney-4.1.1 path. It should also include an HDF5 whose hash is not 18mf3a1… (the GNU one). If it only shows openmpi and gfortran, stop and send it to me.
+run --help: it should print the runner's options without errors. I need this to write the job script. In particular I'm looking for how to do a short test run and how the Intel launcher is chosen.
+
+One more check I'd like, and it isn't a blocker: the binaries themselves. This shows which libraries the Intel solver loads, which is the proof that Intel MPI and the Intel HDF5 are really used at runtime:
+
+bash
+ldd ~/gcroots/specfem-orkney-intel/bin/../../*/bin/xspecfem3D 2>/dev/null | grep -E 'impi|libmpi|hdf5|ifx|imf|svml' | head
+
+If that path doesn't resolve, skip it. The run --help output will tell me where the solver binaries live.
+
+Recap for your notes
+Build: succeeded and was protected by the ~/gcroots/specfem-orkney-intel link.
+Hash difference: recipe hash vs output hash. It's expected, and --deriver is the proper check.
+Four verification commands: gcroot link, deriver match, Intel dependencies present, runner starts.
+Order: don't queue the Intel run until those pass.
+
+Right now we are basically trying to prove the new runner is really Intel and works so we can safely queue the first Intel heavy run.
+
+Documentation (copy-paste)
+markdown
+## Intel runner built
+Store path: `/nix/store/cywmv0r4hhdj…-specfem-orkney-1` (full path from build output)
+Linked at: `~/gcroots/specfem-orkney-intel` (protects from garbage collection)
+
+- *Derivation (.drv)* = build recipe. *Output path* = what the recipe produced. Their hashes always differ.
+- Verification checklist:
+```bash
+ls -l ~/gcroots/specfem-orkney-intel
+nix-store --query --deriver ~/gcroots/specfem-orkney-intel   # expect ...zrnqlv0w...-specfem-orkney-1.drv
+nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d|hdf5'
+~/gcroots/specfem-orkney-intel/bin/specfem-orkney run --help
+```
+- Expect: `intel-mpi`, `ifx`, `specfem3d-orkney-4.1.1`, and an HDF5 hash different from the GNU one (`18mf3a1...`).
+- Do NOT queue the Intel run until these pass.
+
+Send me those outputs, and then we'll write the first Intel job script.
+
+scc@head:~/uwc-packages]$ ls -l ~/gcroots/specfem-orkney-intel nix-store --query --deriver ~/gcroots/specfem-orkney-intel nix-store --query --requisites ~/gcroots/specfem-orkney-intel | grep -E 'intel-mpi|ifx|specfem3d|hdf5' ~/gcroots/specfem-orkney-intel/bin/specfem-orkney run --help lrwxrwxrwx
+
+PASTED
+Verified: the build is Intel, and the runner works
+What your output proves
+gcroot link: ~/gcroots/specfem-orkney-intel points to …cywmv0r4…-specfem-orkney-1, so garbage collection can't delete it.
+Deriver: it ends in zrnqlv0w…-specfem-orkney-1.drv, exactly the recipe the dry-run previewed.
+Dependencies: the list contains intel-mpi-2021.18, ifx-2026.1.1.19, specfem3d-orkney-4.1.1 (a new hash, 4ch2radh…) and an Intel-built hdf5-fortran-mpi (fx473ldg…, not the GNU one 18mf3a1…).
+run --help: it works. The useful options are --practice-nstep (a shortened run, recorded as non-submittable), --layout (the decomposition, e.g. 8x6), --toolchain {gnu,intel}, --launcher and --run-dir.
+Two corrections to my own instructions
+The ldd result is not about the Intel build. It printed openmpi-5.0.11 and the 18mf3a1… HDF5, which are the GNU libraries. My glob (bin/../../*/bin/xspecfem3D) matched the first store folder with that filename, which was the GNU build. The command was sloppy, and the Intel proof comes from the requisites list above. To check the Intel binary directly, use the exact path from your output:
+bash
+ldd /nix/store/4ch2radh36v5qrcgnfmfhklkz18kvbji-specfem3d-orkney-4.1.1/bin/xspecfem3D | grep -E 'libmpi|hdf5|ifcore|imf|svml'
+
+ldd lists the libraries a program loads. You should see intel-mpi paths, the fx473ldg… HDF5, and Intel runtime libraries like libimf.
+
+Don't paste the documentation blocks into the terminal. They're for your notes (Notion), not for bash. That's what caused the syntax error near unexpected token '(' lines. Nothing ran from them, so no harm done. Always paste them into a notes file.
+Check the compute nodes match before running
+
+The Intel build targets -march=graniterapids. If a compute node has a different CPU, the binary crashes with "Illegal instruction". The cluster is idle, so this takes a few seconds:
+
+bash
+srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; grep -m1 "model name" /proc/cpuinfo; grep -c avx512_fp16 /proc/cpuinfo'
+
+All three should say Intel(R) Xeon(R) 6517P and print a number above 0 (it's a CPU feature only recent Intel chips have).
+
+Next: a fair paired practice test, not a full 28-minute run yet
+Practice run: the same job with NSTEP cut to 300, so it takes minutes. The mesh and decomposition stay identical, so per-step speed is comparable.
+We compare the line "Mean elapsed time per time step" in output_solver.txt. GNU's was 0.2587 s for the heavy run.
+ABBA ordering: run GNU, Intel, Intel, GNU. Any "warm-up" effect (like the mesher oddity) is then shared equally instead of favouring one side.
+Do a first test with sbatch --test-only, which checks the script without submitting.
+bash
+mkdir -p ~/uwc-nix-work/results/specfem3d-opt ~/uwc-nix-work/scripts
+cat > ~/uwc-nix-work/scripts/spec-practice-abba.sbatch <<'EOF'
+#!/usr/bin/env bash
+#SBATCH --job-name=spec-prac-abba
+#SBATCH --partition=main
+#SBATCH --nodes=3
+#SBATCH --ntasks=48
+#SBATCH --ntasks-per-node=16
+#SBATCH --cpus-per-task=1
+#SBATCH --hint=nomultithread
+#SBATCH --exclusive
+#SBATCH --time=01:00:00
+#SBATCH --output=%x-%j.out
+set -uo pipefail
+export UWC_NIX_WORK="$HOME/uwc-nix-work"
+export UWC_BEST="$UWC_NIX_WORK/BEST"
+export OMP_NUM_THREADS=1
+OUT="$UWC_NIX_WORK/results/specfem3d-opt"
+for tc in gnu intel intel gnu; do
+  RUN="$OUT/prac-$tc-$(date +%H%M%S)"
+  echo "=== $tc -> $RUN ($(date -Is))"
+  "$HOME/gcroots/specfem-orkney-$tc/bin/specfem-orkney" run orkney-heavy \
+    --toolchain "$tc" --ranks 48 --nodes 3 --practice-nstep 300 --run-dir "$RUN" \
+    || echo "FAILED: $tc (see $RUN/commands.txt and the .stderr files)"
+done
+EOF
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch --test-only ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+cat > file <<'EOF' writes everything up to EOF into the file, and the quotes stop your shell changing the text.
+I used set -uo pipefail and no -e, so one failed run doesn't kill the other three.
+I omitted --keep-databases, so each run should clean up its roughly 27 GB of databases. We'll check disk after.
+I didn't set a launcher. Intel MPI doesn't launch the way Open MPI does (your Intel jobs showed hydra_bst… steps), so I'm trusting the runner to choose. If the Intel run fails, send me its commands.txt.
+Each run should take about 5 minutes (about 150 s of databases, plus the mesher and 300 steps). The whole job should take about 20 minutes.
+
+If --test-only looks fine, submit with sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch and watch with squeue -u scc.
+
+After it finishes, read the results:
+
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+for d in prac-*; do echo "== $d"; grep 'Mean elapsed time per time step' $d/OUTPUT_FILES/output_solver.txt | tail -1; cat $d/timing.json; done
+df -h /
+The Mean elapsed… line is seconds per step, and timing.json has the mesher, databases and solver times.
+df -h / checks that the databases were cleaned up.
+Recap for your notes
+Verified: the deriver matches and the Intel MPI, ifx and Intel-HDF5 dependencies are present, so this is a real Intel build.
+My ldd error: the glob matched the GNU binary, so use the exact Intel store path.
+Before running: check that all three nodes have the same CPU, because of -march=graniterapids.
+Test design: 300-step heavy practice runs in GNU–Intel–Intel–GNU order, comparing mean seconds per step.
+Terminal hygiene: documentation blocks go in notes, not the terminal.
+
+Right now we are basically trying to measure Intel against GNU fairly in minutes, not hours, so we can decide whether a full Intel heavy run is worth the 28 minutes.
+
+Documentation (copy-paste into notes)
+markdown
+## Intel runner verified
+- gcroot: `~/gcroots/specfem-orkney-intel` -> `/nix/store/cywmv0r4...-specfem-orkney-1`
+- Deriver matched the dry-run (`zrnqlv0w...-specfem-orkney-1.drv`).
+- Dependencies include `intel-mpi-2021.18`, `ifx-2026.1.1.19`, Intel-built `hdf5-fortran-mpi` (`fx473ldg...`).
+- Intel SPECFEM store path: `/nix/store/4ch2radh...-specfem3d-orkney-4.1.1`
+- Lesson: `ldd` with a wildcard path can hit the wrong binary. Use the exact store path.
+
+## Runner options (`specfem-orkney run --help`)
+`--layout 6x8` decomposition | `--ranks` | `--nodes` | `--toolchain gnu|intel` | `--launcher` |
+`--practice-nstep N` shortened, non-submittable run | `--run-dir` | `--keep-databases`
+
+## Why check all nodes' CPU first
+The Intel build uses `-march=graniterapids`. A different CPU model crashes with "Illegal instruction".
+```bash
+srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; grep -m1 "model name" /proc/cpuinfo; grep -c avx512_fp16 /proc/cpuinfo'
+```
+
+## Paired practice test (ABBA)
+- *Practice run* = same case, `NSTEP` cut to 300; mesh and decomposition unchanged.
+- *ABBA order* (gnu, intel, intel, gnu) shares warm-up effects between both sides.
+- Compare `Mean elapsed time per time step` in `output_solver.txt`. GNU heavy reference: 0.2587 s.
+- Submit: `sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch` (check first with `--test-only`).
+- Practice results are never submitted or `record`ed.
+
+Send me the node-CPU check and the sbatch --test-only output. If those look fine, submit it and send me the results table when it finishes.
+
+Next: a fair paired practice test, not a full 28-minute run yet
+
+pride@DESKTOP-211UNDE:/mnt/c/Users/Mcpet$ ssh scc@100.72.53.58
+Last login: Thu Dec 10 02:14:49 2026 from 100.72.155.161
+
+[scc@head:~]$ ldd /nix/store/4ch2radh36v5qrcgnfmfhklkz18kvbji-specfem3d-orkney-4.1.1/bin/xspecfem3D | grep -E 'libmpi|hdf5|ifcore|imf|svml'
+        libhdf5_hl.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/libhdf5_hl.so.310 (0x000072a64bd58000)
+        libhdf5.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/libhdf5.so.310 (0x000072a64b800000)
+        libhdf5_fortran.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/libhdf5_fortran.so.310 (0x000072a64bd0e000)
+        libhdf5_hl_fortran.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/libhdf5_hl_fortran.so.310 (0x000072a64bcf4000)
+        libmpifort.so.12 => /nix/store/qc4rp889v4zqwasy3b6cmizv43k75555-intel-mpi-2021.18.0.749-dev/lib/libmpifort.so.12 (0x000072a64b200000)
+        libmpi.so.12 => /nix/store/qc4rp889v4zqwasy3b6cmizv43k75555-intel-mpi-2021.18.0.749-dev/lib/libmpi.so.12 (0x000072a640c00000)
+        libimf.so => /nix/store/a4v9rdwi248h7wqzpkvwrqfz9fbn5fkk-ifx-unwrapped-2026.1.1.19-lib/lib/libimf.so (0x000072a640600000)
+        libsvml.so => /nix/store/7jr42ks5r0m85f0iyqax0cs4jc9l8jcr-icx-unwrapped-2026.1.1.22-lib/lib/libsvml.so (0x000072a63e800000)
+        libhdf5_f90cstub.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/../lib/libhdf5_f90cstub.so.310 (0x000072a64b65d000)
+        libifcoremt.so.5 => /nix/store/a4v9rdwi248h7wqzpkvwrqfz9fbn5fkk-ifx-unwrapped-2026.1.1.19-lib/lib/libifcoremt.so.5 (0x000072a640a7a000)
+        libhdf5_hl_f90cstub.so.310 => /nix/store/fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6/lib/../lib/libhdf5_hl_f90cstub.so.310 (0x000072a64bc6c000)
+
+[scc@head:~]$ srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; grep -m1 "model name" /proc/cpuinfo; grep -c avx512_fp16 /proc/cpuinfo'
+head
+model name      : Intel(R) Xeon(R) 6517P
+32
+compute2
+model name      : Intel(R) Xeon(R) 6517P
+32
+compute1
+model name      : Intel(R) Xeon(R) 6517P
+32
+
+[scc@head:~]$ mkdir -p ~/uwc-nix-work/results/specfem3d-opt ~/uwc-nix-work/scripts
+cat > ~/uwc-nix-work/scripts/spec-practice-abba.sbatch <<'EOF'
+#!/usr/bin/env bash
+#SBATCH --job-name=spec-prac-abba
+#SBATCH --partition=main
+#SBATCH --nodes=3
+#SBATCH --ntasks=48
+#SBATCH --ntasks-per-node=16
+#SBATCH --cpus-per-task=1
+#SBATCH --hint=nomultithread
+#SBATCH --exclusive
+#SBATCH --time=01:00:00
+#SBATCH --output=%x-%j.out
+set -uo pipefail
+export UWC_NIX_WORK="$HOME/uwc-nix-work"
+export UWC_BEST="$UWC_NIX_WORK/BEST"
+export OMP_NUM_THREADS=1
+OUT="$UWC_NIX_WORK/results/specfem3d-opt"
+for tc in gnu intel intel gnu; do
+  RUN="$OUT/prac-$tc-$(date +%H%M%S)"
+  echo "=== $tc -> $RUN ($(date -Is))"
+  "$HOME/gcroots/specfem-orkney-$tc/bin/specfem-orkney" run orkney-heavy \
+    --toolchain "$tc" --ranks 48 --nodes 3 --practice-nstep 300 --run-dir "$RUN" \
+    || echo "FAILED: $tc (see $RUN/commands.txt and the .stderr files)"
+done
+EOF
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch --test-only ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+sbatch: Job 391 to start at 2026-12-10T04:09:47 a using 96 processors on nodes compute[1-2],head in partition main
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ sequeue
+-bash: sequeue: command not found
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$
+
+All three checks pass. Submit it.
+What your output proves
+The Intel solver is really Intel.
+libmpi.so.12 comes from intel-mpi-2021.18 (Open MPI would be .so.40).
+libimf, libsvml and libifcoremt are Intel's maths and Fortran runtime libraries.
+The HDF5 is fx473ldg…, the Intel build and not the GNU 18mf3a1….
+This is the direct proof my broken glob couldn't give you earlier.
+All three nodes are identical. Each reports Xeon 6517P, and avx512_fp16 shows 32 on every node (one hit per logical CPU, so 32 per node). avx512_fp16 is a recent AVX-512 feature, so the graniterapids binary won't crash with "Illegal instruction" on any node.
+--test-only passed. Slurm accepted the script and said it would use compute[1-2],head. That means the script is valid. Job 391 was a hypothetical, because --test-only never submits anything. The "96 processors" are the logical CPUs of your 48 physical cores, because --exclusive reserves whole nodes.
+sequeue was another typo. The empty squeue means the cluster is free.
+Submit
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+
+Note the job ID it prints. The log lands in the folder you submitted from, as spec-prac-abba-<jobid>.out.
+
+Watch it (all read-only)
+bash
+squeue -u scc
+squeue --steps -j <jobid>
+tail -n 15 ~/uwc-nix-work/results/specfem3d-opt/spec-prac-abba-<jobid>.out
+ls -d ~/uwc-nix-work/results/specfem3d-opt/prac-*
+squeue --steps shows which program is running. A GNU run shows xmeshfem3D and similar, and an Intel run may show Hydra proxy steps instead (like your earlier Intel jobs).
+The .out file prints one === gnu -> … header per run and a FAILED: line if a run breaks.
+Check about 4 minutes in, when the GNU run should finish and the first Intel run should start. If Intel fails immediately, the job continues to the next run, so tell me and send me cat <that run folder>/commands.txt and the .stderr files.
+Total expected time is about 20 minutes. Don't submit anything else or run builds meanwhile, because that would disturb the timings.
+When it finishes
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+for d in prac-*; do echo "== $d"; grep 'Mean elapsed time per time step' $d/OUTPUT_FILES/output_solver.txt | tail -1; cat $d/timing.json; done
+df -h /
+
+Paste that to me, and I'll build the comparison table. The number to beat is GNU's 0.2587 s per step.
+
+Recap for your notes
+Intel binary confirmed by its libraries: Intel MPI libmpi.so.12, Intel maths libraries and the Intel-built HDF5.
+Nodes confirmed identical: same CPU and instruction set on head, compute1 and compute2.
+Script validated with --test-only (nothing was queued by it).
+Next: the real sbatch, then read the paired results.
+
+Right now we are basically trying to run GNU and Intel back to back under identical conditions so we can see which is faster per step before spending 28 minutes on a full run.
+
+Documentation (copy-paste into notes)
+markdown
+## Pre-flight checks passed (Intel runner)
+- Intel solver libraries: `libmpi.so.12` (Intel MPI, Open MPI would be `.so.40`), `libimf`, `libsvml`, `libifcoremt`, Intel-built HDF5 `fx473ldg...`.
+- All 3 nodes: Intel Xeon 6517P, `avx512_fp16` present, so the `-march=graniterapids` build is safe everywhere.
+- `sbatch --test-only` validates a script without queueing it (job ID shown is hypothetical).
+
+## Running and watching the paired practice test
+```bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+squeue -u scc
+squeue --steps -j <jobid>            # which program is running now
+tail -n 15 spec-prac-abba-<jobid>.out
+```
+- Output log lands in the folder you submitted from.
+- Order is gnu, intel, intel, gnu so warm-up effects are shared.
+- Don't start other jobs while it runs (they would disturb the timings).
+
+## Reading results
+```bash
+for d in prac-*; do echo "== $d"; grep 'Mean elapsed time per time step' $d/OUTPUT_FILES/output_solver.txt | tail -1; cat $d/timing.json; done
+df -h /
+```
+Reference: GNU heavy full run = 0.2587 s per step (solver 1566.375 s).
+
+Submit it and send me the job ID plus the tail output once the first Intel run starts.
+
+Submit
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+
+What am I doing here, scheduling
+
+Yes, you're scheduling a batch job
+
+Slurm is the cluster's job scheduler, the program that decides who gets which nodes and when. sbatch hands it a script and walks away.
+
+Command breakdown
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+cd …/specfem3d-opt: go to the folder where you want the log file to land. The log goes wherever you submit from.
+sbatch <script>: "run this script for me when the nodes are free". It prints Submitted batch job <number> and returns your prompt straight away.
+What Slurm does after you press Enter
+Reads the #SBATCH lines at the top of the script. They're the request form: 3 nodes, 48 tasks, 16 per node, one core per task, whole nodes (--exclusive), 1 hour maximum.
+Puts the job in the queue. The cluster is idle, so it should start almost immediately. If someone else were running, yours would wait its turn (PD in squeue).
+Reserves the three nodes and runs your script on one of them.
+Your script runs the four tests (GNU, Intel, Intel, GNU), and each launches its own MPI programs across the nodes.
+Releases the nodes when the script ends, or after 1 hour, whichever comes first.
+How this differs from what you did on Dec 8
+Earlier you used salloc, which reserves nodes and gives you an interactive shell. That held all three nodes for the entire 2 hours, even while you were doing other things.
+sbatch reserves nodes only while the script runs. It also keeps going if your SSH drops, so you don't need tmux for it.
+Practical things to know
+Tell your team first. --exclusive with 3 nodes means nobody else can run for the ~20 minutes. Their jobs would just queue behind yours, which is safe, but they'd be waiting.
+Check on it: squeue -u scc shows the state, and R means running.
+Cancel it: scancel <jobid> kills the job and releases the nodes.
+Nothing here is submitted to the competition. These are practice runs on your cluster, and they're marked non-submittable.
+Recap for your notes
+Scheduling means asking Slurm to run a script when the resources are free.
+sbatch submits a script in the background, and salloc gives you a live reservation.
+#SBATCH lines are the resource request, so the script is self-describing.
+--exclusive reserves whole nodes, so tell the team.
+
+Right now we are basically trying to hand Slurm the four-run test and let it run unattended so we can compare GNU and Intel without babysitting a terminal.
+
+Documentation (copy-paste into notes)
+markdown
+## Slurm scheduling basics
+- *Slurm* = the cluster's job scheduler. It decides which job gets which nodes, and when.
+- `sbatch script` submits a batch job: it queues, runs unattended, and releases nodes at the end.
+- `salloc` gives an interactive reservation that holds nodes until you exit (wastes cluster time).
+- `#SBATCH` lines at the top of the script are the resource request (nodes, tasks, time limit).
+- `--exclusive` = whole nodes only, so other jobs wait. Tell the team before submitting.
+
+```bash
+sbatch <script>                  # submit
+squeue -u scc                    # state: PD = waiting, R = running
+squeue --steps -j <jobid>        # programs running inside the job
+scancel <jobid>                  # cancel and release nodes
+sacct -j <jobid> --format=JobID,JobName,State,Elapsed,ExitCode   # result afterwards
+```
+- Log file: `%x-%j.out` = `<jobname>-<jobid>.out`, created in the folder you submitted from.
+
+Once you've submitted it, send me the job ID and the squeue output.
+
+is this me actually rerunning the benchmark on intel or still the test run?
+
+Comparing the practice run with the real benchmark plan.
+Still the test run, not the real Intel benchmark
+
+The job you're submitting is a practice test. It doesn't count as an Intel rerun of the benchmark.
+
+How you can tell
+--practice-nstep 300 in the script: this cuts the simulation from 6000 steps to 300. The runner records such runs as non-submittable (the help text says so), and the results can never be used as a score.
+The folder names: the output goes into prac-gnu-… and prac-intel-…, and the real runs would be named heavy-….
+It runs GNU too: two of the four runs are GNU. They're there for a fair side-by-side comparison, so this is clearly an experiment and not a submission.
+After it finishes: cat <run folder>/run.json should show "practice": true. Your real heavy run showed "practice": false.
+Nothing gets recorded: I deliberately didn't include specfem-orkney record, so the official results folder stays untouched.
+What this test is for
+
+A practice run is the same job as the real one with fewer time steps, so it finishes in minutes. The mesh is the full heavy mesh (288×192) on the same 48 ranks, so the seconds per step is a fair preview of the full run. It tells us whether Intel is faster before we spend 28 minutes on the real thing.
+
+What the real run will look like (later)
+
+It uses the same command without --practice-nstep:
+
+Full 6000 steps, roughly 28 minutes if it's about as fast as GNU.
+Run twice, so we know the result isn't a fluke.
+We'd only do this if the practice test shows Intel is faster.
+The validity checks come after it (compare seismograms and confirm the step count).
+Whether it's resubmitted to the organisers depends on what the competition rules allow. That's still an open question we need answered.
+Recap for your notes
+Now: a 300-step paired practice test (GNU, Intel, Intel, GNU), which is not scored and not submittable.
+Purpose: compare seconds per step cheaply and fairly.
+Later: a full 6000-step Intel run, only if the practice results justify it.
+Safe to run: it touches no official results or submission files.
+
+Right now we are basically trying to find out whether Intel is faster using a short, safe test so we can decide if the full 28-minute run is worth doing.
+
+Documentation (copy-paste into notes)
+markdown
+## Practice run vs real benchmark run
+- *Practice run*: same job but `--practice-nstep 300` (300 steps instead of 6000). Non-submittable. Folder prefix `prac-`.
+- *Real run*: no `--practice-nstep`, full 6000 steps, folder prefix `heavy-`, run.json shows `"practice": false`.
+- Check a finished run: `cat <run>/run.json`  (look for `"practice": true`).
+- The practice test uses the full heavy mesh on 48 ranks, so seconds-per-step is comparable to the full run.
+- Decision rule: only do a full Intel run if Intel's mean seconds/step beats GNU's repeatably (GNU reference 0.2587 s).
+- Open question: whether the organisers allow resubmitting an improved heavy run.
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+Submitted batch job 392
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+
+The queue is empty right after submitting, which is suspicious
+
+A healthy job would show as R (running) or PD (waiting). Job 392 isn't listed, so it ended almost instantly. A 20-minute job shouldn't finish in seconds, so it probably failed at startup. Nothing is broken on the cluster. We just need to read why.
+
+Check what happened (all read-only)
+bash
+cd ~/uwc-nix-work/results/specfem3d-opt
+sacct -j 392 --format=JobID,JobName,State,Elapsed,ExitCode
+cat spec-prac-abba-392.out
+ls -d prac-* 2>/dev/null
+sacct -j 392 shows the job's final state and exit code, even after it left the queue. FAILED, CANCELLED or COMPLETED all mean different things.
+The .out file is the job's log. It prints a === gnu -> … line for each run, plus any FAILED: lines and error messages.
+ls -d prac-* shows whether any run folders were created. 2>/dev/null hides the "no such file" error if none were.
+What I think the result could be (guesses, not facts)
+The log shows all four runs with FAILED:: the runner itself failed at launch. A likely cause is that it couldn't find or start its launcher (srun or mpirun) inside a batch job.
+Only the Intel runs failed: Intel MPI needs different launch settings. In that case commands.txt in the prac-intel-* folder shows what was attempted.
+No log file at all: Slurm rejected the job. sacct would show FAILED with 0 seconds.
+It's still starting: unlikely, because squeue would show it as PD or R.
+Don't resubmit yet
+
+Rerunning blind would just repeat the failure. A dead job costs nothing, because it didn't hold any nodes, so there's no harm and no hurry.
+
+Send me
+The sacct output.
+The full cat spec-prac-abba-392.out.
+If any prac-* folders exist, the output of cat prac-*/commands.txt and cat prac-*/*.stderr.
+Recap for your notes
+Symptom: the job vanished from squeue straight after sbatch.
+Meaning: it finished or failed quickly, and it didn't run for 20 minutes.
+Tools: sacct shows the final state, the .out log shows the reason, and prac-* folders show how far it got.
+Rule: read the log before resubmitting.
+
+Right now we are basically trying to find out why the job ended early so we can fix the cause instead of repeating the failure.
+
+Documentation (copy-paste into notes)
+markdown
+## Job disappeared from squeue right after sbatch
+- A queued job shows `PD`, a running job shows `R`. Missing from `squeue` = already finished or failed.
+- Diagnose (read-only):
+```bash
+sacct -j <jobid> --format=JobID,JobName,State,Elapsed,ExitCode
+cat <jobname>-<jobid>.out         # job log, in the folder you submitted from
+ls -d prac-*                       # run folders created so far
+cat prac-*/commands.txt prac-*/*.stderr
+```
+- `sacct` keeps history after a job leaves the queue. `ExitCode 0:0` = success; anything else = failure.
+- Read the log before resubmitting. A failed job holds no nodes, so there is no urgency.
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ cd ~/uwc-nix-work/results/specfem3d-opt
+sbatch ~/uwc-nix-work/scripts/spec-practice-abba.sbatch
+Submitted batch job 392
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ squeue
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$ cd ~/uwc-nix-work/results/specfem3d-opt
+sacct -j 392 --format=JobID,JobName,State,Elapsed,ExitCode
+cat spec-prac-abba-392.out
+ls -d prac-* 2>/dev/null
+JobID           JobName      State    Elapsed ExitCode
+------------ ---------- ---------- ---------- --------
+392          spec-prac+  COMPLETED   00:00:00      0:0
+392.batch         batch  COMPLETED   00:00:00      0:0
+=== gnu -> /home/scc/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356 (2026-12-10T04:13:56+02:00)
+error: DATA/Par_file: NSTEP=300, README says 6000
+FAILED: gnu (see /home/scc/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356/commands.txt and the .stderr files)
+=== intel -> /home/scc/uwc-nix-work/results/specfem3d-opt/prac-intel-041356 (2026-12-10T04:13:56+02:00)
+/var/spool/slurmd/job00392/slurm_script: line 20: /home/scc/gcroots/specfem-orkney-intel/bin/specfem-orkney: No such file or directory
+FAILED: intel (see /home/scc/uwc-nix-work/results/specfem3d-opt/prac-intel-041356/commands.txt and the .stderr files)
+=== intel -> /home/scc/uwc-nix-work/results/specfem3d-opt/prac-intel-041356 (2026-12-10T04:13:56+02:00)
+/var/spool/slurmd/job00392/slurm_script: line 20: /home/scc/gcroots/specfem-orkney-intel/bin/specfem-orkney: No such file or directory
+FAILED: intel (see /home/scc/uwc-nix-work/results/specfem3d-opt/prac-intel-041356/commands.txt and the .stderr files)
+=== gnu -> /home/scc/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356 (2026-12-10T04:13:56+02:00)
+Traceback (most recent call last):
+  File "/nix/store/q54nagh0wx0h0cz9h8x5pvc6sblkyzc3-specfem-orkney-gnu-1/libexec/specfem_orkney.py", line 371, in <module>
+    main()
+    ~~~~^^
+  File "/nix/store/q54nagh0wx0h0cz9h8x5pvc6sblkyzc3-specfem-orkney-gnu-1/libexec/specfem_orkney.py", line 367, in main
+    a.fn(a)
+    ~~~~^^^
+  File "/nix/store/q54nagh0wx0h0cz9h8x5pvc6sblkyzc3-specfem-orkney-gnu-1/libexec/specfem_orkney.py", line 264, in cmd_run
+    run.mkdir(parents=True, exist_ok=False)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/7m007c708nd06kafmk8yghvph62hfvqs-python3-3.14.10-env/lib/python3.14/pathlib/__init__.py", line 1011, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '/home/scc/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356'
+FAILED: gnu (see /home/scc/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356/commands.txt and the .stderr files)
+prac-gnu-041356
+
+[scc@head:~/uwc-nix-work/results/specfem3d-opt]$
+
+Good news: it failed for three separate, fixable reasons
+
+Job 392 ended in under a second and did no simulation. Nothing was broken and no nodes were held. Slurm still says COMPLETED 0:0 because my script swallows errors on purpose (the || echo FAILED lines). A COMPLETED status doesn't mean the work succeeded, so always read the log.
+
+The three failures
+
+1. GNU: NSTEP=300, README says 6000
+
+The runner checks that the heavy case matches the organiser's README exactly, and it rejected our shortened run.
+I assumed --practice-nstep would work for the heavy case. The runner may only allow it for the baseline, or it may have a bug. That assumption was mine, and it's wrong or at least unproven.
+We need to read the runner's code to know which (commands below).
+
+2. Intel: specfem-orkney: No such file or directory
+
+This is the most important finding. The file exists on head, since you ran --help there, but the batch script ran on a compute node.
+Each node has its own /nix/store. The GNU paths are on all three nodes, but the Intel store paths exist only on head, because we built them there. So on a compute node your ~/gcroots/specfem-orkney-intel symlink (which lives on the shared /home) points to a path that doesn't exist.
+This is my best explanation and it isn't proven yet. The first command below proves or disproves it. Your earlier sacct history had nix-store steps across all nodes, so the team probably has a way to copy builds to the compute nodes.
+
+3. The second GNU run crashed with FileExistsError
+
+My script named run folders with date +%H%M%S (a timestamp in seconds). All four runs failed within the same second, so run 4 reused run 1's folder name.
+This is just a symptom of failure 1. It would also hit any fast failure, so I'll fix the folder naming anyway.
+Diagnose first (all read-only)
+
+A. Is the Intel build present on each node?
+
+bash
+srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; for p in cywmv0r4inmhwjhx4zidiwdkdm8s30di-specfem-orkney-1 4ch2radh36v5qrcgnfmfhklkz18kvbji-specfem3d-orkney-4.1.1 mf1gkzbyd2v09qv2rbvwxxlcxgd2q51s-intel-mpi-2021.18.0.749 fx473ldgddjncnyzxa8li7m61zdv79i2-hdf5-fortran-mpi-1.14.6; do test -e /nix/store/$p && echo "  present $p" || echo "  MISSING $p"; done'
+test -e <path> succeeds if the path exists. The && … || … prints present or MISSING.
+I expect present on head and MISSING on compute1 and compute2.
+
+B. How does the team normally copy builds to the other nodes?
+
+bash
+grep -rn -i 'nix copy\|copy-closure\|realise\|realize' ~/uwc-packages/docs ~/uwc-packages/tests/distributed.sh ~/uwc-packages/tests/distributed-runner.nix 2>/dev/null | head -20
+grep -rn -i searches recursively, shows line numbers, and ignores upper/lower case.
+We should copy the build the same way the team did for the GNU one, and not invent our own method.
+
+C. Why was the practice run rejected?
+
+bash
+grep -n -B6 -A6 'README says' ~/uwc-packages/tests/specfem3d/specfem_orkney.py
+grep -n 'practice' ~/uwc-packages/tests/specfem3d/specfem_orkney.py
+-B6 -A6 shows 6 lines before and after each match, so we see the surrounding logic.
+
+D. Check the leftover folder is tiny, then clean it up. It's only a scratch folder from a failed start.
+
+bash
+du -sh ~/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356
+
+If it says a few MB or less, remove it with rm -r ~/uwc-nix-work/results/specfem3d-opt/prac-gnu-041356. rm -r deletes a folder and everything in it, so run it only on that exact path.
+
+If practice turns out to be unavailable for heavy
+
+We don't need it. The alternative is a full heavy Intel run with an early peek:
+
+output_solver.txt prints "Mean elapsed time per time step" every 100 steps.
+About 3 minutes after the solver starts, we can compare that number to GNU's 0.2587 s.
+If Intel is clearly slower, scancel it. If it's faster, let it finish (about 28 minutes), and the result becomes a genuine full-run data point.
+
+This still depends on the Intel build being copied to the compute nodes first, so don't resubmit anything yet.
+
+Recap for your notes
+Job 392: COMPLETED 0:0, but all four runs failed in under a second, so read the log and not just the status.
+Failure 1: the runner rejected NSTEP=300 for the heavy case, and we need to read its code.
+Failure 2: the Intel build exists only on head, and the batch job ran on a compute node.
+Failure 3: run folders collided because names used a timestamp in seconds. We'll add a counter.
+Next: three read-only diagnostics, then fix, then resubmit.
+
+Right now we are basically trying to understand why all four runs failed instantly so we can copy the Intel build to the compute nodes and fix the runner problem before spending cluster time.
+
+Documentation (copy-paste into notes)
+markdown
+## Job 392 post-mortem (practice ABBA test)
+- Slurm `COMPLETED 0:0` != success. The script swallowed errors (`|| echo FAILED`), so always read the `.out` log.
+- **Failure 1** (`NSTEP=300, README says 6000`): runner validates heavy inputs against the README and rejected `--practice-nstep 300`. Need to read `specfem_orkney.py` to see whether practice is allowed for heavy.
+- **Failure 2** (`No such file or directory` for the Intel runner): each node has its own `/nix/store`. The Intel build only exists on `head`; the batch job ran on a compute node. `~/gcroots/...` lives on shared `/home`, so the symlink dangles there.
+- **Failure 3** (`FileExistsError`): run folder names used `date +%H%M%S`; fast failures collided. Fix: add a loop counter to folder names.
+
+## Diagnostics
+```bash
+# which nodes have the Intel store paths?
+srun -p main -N3 -n3 --ntasks-per-node=1 bash -c 'hostname; for p in cywmv0r4inmhwjhx4zidiwdkdm8s30di-specfem-orkney-1 4ch2radh36v5qrcgnfmfhklkz18kvbji-specfem3d-orkney-4.1.1; do test -e /nix/store/$p && echo "  present $p" || echo "  MISSING $p"; done'
+# how does the team copy builds between nodes?
+grep -rn -i 'nix copy\|copy-closure\|realise\|realize' ~/uwc-packages/docs ~/uwc-packages/tests/distributed.sh ~/uwc-packages/tests/distributed-runner.nix 2>/dev/null | head -20
+# practice-run logic
+grep -n -B6 -A6 'README says' ~/uwc-packages/tests/specfem3d/specfem_orkney.py
+grep -n 'practice' ~/uwc-packages/tests/specfem3d/specfem_orkney.py
+```
+
+## Fallback if heavy practice is unsupported
+Full heavy Intel run, check `Mean elapsed time per time step` after ~3 min of solving (GNU reference 0.2587 s). `scancel` if clearly slower; otherwise let it finish (about 28 min).
+
+Send me the outputs of A, B and C, plus the du result, and I'll write the corrected job script.
